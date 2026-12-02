@@ -3,8 +3,12 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { D, reduce, coarse } from './util.js';
 import { boot } from './boot.js';
-import { stage } from './stage.js';
-import { header, say, nums, obj, work, how, pick, faq, end } from './scenes.js';
+import { hero } from './hero.js';
+import { header, world, invest, attention, objections, cost, how, faq, end } from './sections.js';
+import { features } from './features.js';
+import { work } from './work.js';
+import { pills } from './pills.js';
+import { exitIntent } from './exit.js';
 import { form } from './form.js';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -30,22 +34,28 @@ const lock = (on) => {
   if (lenis) on ? lenis.stop() : lenis.start();
 };
 
-const st = stage(gsap, ScrollTrigger);
-say(gsap, ScrollTrigger);
-nums(gsap, ScrollTrigger);
-obj(gsap, ScrollTrigger);
+// na ordem da página: cada cena presa muda a posição das que vêm depois
+const h = hero(gsap, ScrollTrigger);
+invest(gsap, ScrollTrigger);
+attention(gsap, ScrollTrigger);
+objections(gsap);
+features(gsap, ScrollTrigger);
+cost(gsap, ScrollTrigger);
 work(gsap, ScrollTrigger);
-how(gsap, ScrollTrigger);
-pick(gsap, ScrollTrigger);
+how(gsap);
+pills(gsap);
 faq(gsap);
 end(gsap);
-header(ScrollTrigger); // por último: as cenas presas acima mudam a posição do rodapé
-form(gsap, lenis);
+header();
+world(gsap);
+const ex = exitIntent(gsap, lenis);
+form(gsap, lenis, () => ex.close());
 
 // links internos passam pela rolagem macia
 D.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
   const id = a.getAttribute('href');
-  const t = id === '#top' ? 0 : D.querySelector(id);
+  if (id.length < 2 && id !== '#') return;
+  const t = id === '#top' || id === '#' ? 0 : D.querySelector(id);
   if (t === null) return;
   e.preventDefault();
   lenis ? lenis.scrollTo(t, { duration: 1.4 }) : scrollTo({ top: t === 0 ? 0 : t.getBoundingClientRect().top + scrollY, behavior: 'smooth' });
@@ -56,7 +66,7 @@ boot(gsap, {
   done(skipped) {
     lock(false);
     D.getElementById('hd').classList.add('is-on');
-    if (!skipped) st.intro();
+    if (!skipped) h.intro();
     ScrollTrigger.refresh();
   }
 });
