@@ -1,6 +1,6 @@
 # CODEM · Sites sob medida pro seu negócio
 
-Página de vendas da CODEM. Mostra ao dono do negócio o que um site bem feito muda na venda, prova com sites reais no ar e leva para a prévia grátis pelo WhatsApp. Ele só paga depois de aprovar o site no ar.
+Página de vendas da CODEM, no estilo "construto": fundo branco infinito, texto grande, aparelhos flutuando e a Matrix aparecendo nas costuras. A página conversa direto com o dono de negócio que acha que não precisa de site, mostra o que ele não vê, prova com cinco sites reais no ar e leva para a prévia grátis pelo WhatsApp. Ele só paga depois de aprovar o site no ar.
 
 ## Rodar
 
@@ -12,53 +12,45 @@ npm run build    # gera dist/ (é o que a Vercel publica)
 
 A Vercel publica a partir da branch `main`.
 
-## A página, seção por seção
+## A página, cena por cena
 
-1. Abertura: sem barra de carregamento. O ícone do favicon (C, O e D num círculo) aparece no centro e se abre na palavra CODEM; o logo sobe para o lugar dele no topo e a página aparece.
-2. Topo escuro: a headline em dois estados que se alternam, a subheadline e o botão da prévia, com o celular aparecendo por baixo.
-3. Vídeo automático: o celular vai para o centro e mostra quatro negócios, nesta ordem: hamburgueria, cardápio do bar, reservas e loja de bolsas. Em cada recurso o vídeo para, as peças da tela se soltam em camadas 3D (recortadas de quadros em alta resolução) e montam o recurso ao lado do celular, que continua girando e respirando enquanto ele está fora. Entre um recurso e outro, um anel percorre a tela com uma etiqueta explicando o que acontece, e os trechos sem novidade passam acelerados.
-4. Antes e depois: o mesmo celular desce e para à direita; à esquerda, o "antes" da mesma cena.
-5. Números, em fundo branco: a pergunta de 2027 e depois quatro números de pesquisa real, um por vez no meio da tela, cada um contando até o valor com o seu gráfico (PwC, Sebrae, Locaweb e a projeção do EBANX para 2027, com a fonte embaixo). Cada giro da roda do mouse, toque no trackpad ou arrasto no celular leva à próxima frase, e depois da última a página segue direto para a dobra seguinte.
-6. Pense em 100 clientes: 79 pesquisam antes de comprar e, sem site, vão embora; a dobra termina chamando o caso do bar.
-7. Caso real do bar: reservas e cardápio inteligente, com tempo, clientes e pedidos.
-8. Três sites em um: o mesmo site no computador, no tablet e no celular, cada um com o seu layout, saindo de um aparelho só e rolando juntos.
-9. Simulador de perdas, com cara de app de banco: a pessoa escolhe a situação dela e as perguntas mudam para aquele cenário, com uma luz saindo da opção até as perguntas. São quatro controles (pessoas, quantas desistem antes de te achar, quantas desistem depois, gasto médio) e o resultado, em vermelho, mostra quanto ela deixa de faturar por mês, por dia e em 12 meses, e quantos clientes perde.
-10. Sites que já estão vendendo: notebook, tablet e celular, e cartões que se abrem como stories, um destaque curto por vez que passa sozinho (toque nas laterais para voltar ou avançar, segure para pausar) e, no fim, segue para o próximo site.
-11. Tudo o que faz o seu cliente comprar mais: recursos com vídeo.
-12. Como funciona: quatro passos e a conversa do jeito que o cliente vai ver, ele mandando mensagem e a CODEM respondendo.
-13. Você não paga para ver: R$ 0 para ver o site no ar, 24 horas e risco zero, mais a comparação com agência e site genérico de IA.
-14. Dúvidas e rodapé com a marca.
+1. **Entrada:** tela preta e um terminal verde que digita "Acorda.", "Tem gente procurando o que você vende. Agora." e "E não está te achando.". A chuva de código toma a tela, um círculo branco se abre (o construto), o logo da CODEM se desenha e sobe para o topo. Na segunda visita da mesma sessão a entrada é curta, e dá para pular com o botão, um toque, Enter ou a roda do mouse. Quem pede menos movimento no sistema não vê a entrada.
+2. **Abertura:** "Você acha que não precisa de um site." A pessoa escolhe o que vende (comida, beleza, saúde, loja, pet, academia ou serviços) e o celular espia por baixo, com a hora de verdade na tela de bloqueio e notificações de uma busca.
+3. **A busca que ele não vê** (presa na tela enquanto rola): o celular sobe e vira o palco. Alguém digita "[ramo] perto de mim", aparecem três concorrentes, o "Seu negócio" não aparece e falha, o cliente fecha com o primeiro e a tela vira chuva de código. A busca muda conforme o ramo escolhido na abertura. É uma simulação com nomes fictícios, e a página diz isso.
+4. **O cliente que você perde:** as palavras acendem do cinza ao preto conforme a rolagem e fecham em "Essa é a Matrix.".
+5. **Números:** quatro cartões que nascem juntos no centro e se dividem como células, com pesquisas reais (PwC, Sebrae, Locaweb e EBANX).
+6. **Objeções:** "Eu sei o que você está pensando." Cada objeção é digitada, riscada e decodificada letra por letra na resposta.
+7. **Bem-vindo ao mundo real:** o portfólio com só estes cinco sites, nesta ordem: Acqua Fisio Fortunata, Zoobotica Pet Shop, Mitte (cardápio), Mitte (reservas de aniversário) e Bolsa & Verso. Uma palavra cromada gigante fica atrás do notebook e do celular; a cada site o celular dá uma volta inteira e a tela troca, a palavra se decodifica na próxima e três cartões orbitam o celular.
+8. **Como funciona:** três passos e a conversa no WhatsApp do jeito que o cliente vai ver.
+9. **A escolha:** "Agora você sabe. Não dá pra desver." R$ 0 para ver, 24 horas para a prévia, só paga depois de aprovar. Pílula azul (fecha a aba, e a página responde) ou pílula vermelha (abre o formulário).
+10. **Dúvidas** e **rodapé** preto com a chuva de código: "fim da simulação. O resto é com você."
 
-O botão "Quero minha prévia grátis" abre um formulário de três perguntas, uma por vez, que monta a mensagem e envia pelo WhatsApp.
+Os botões "Quero ver meu site" abrem um formulário de três perguntas, uma por tela, que monta a mensagem e envia pelo WhatsApp.
 
 ## Onde mexer
 
-Tudo fica em `index.html`: textos, estilos (variáveis de cor no topo do `<style>`) e o script no fim do arquivo.
-
 | Quero mudar… | Onde |
 |---|---|
-| Número do WhatsApp | `const PHONE` no script e os links `wa.me/5511937654207` |
-| Abertura com o logo | módulo `loader` no script e `#loader` no começo do `<body>` (o ícone é o mesmo desenho do `public/favicon.svg`) |
-| Cenas do vídeo e recursos que saem da tela | lista `const SC` no script: tempo de cada recurso em segundos do vídeo, região da tela de onde ele sai e as frases |
-| Etiquetas entre um recurso e outro | campo `spots` de cada cena em `const SC` (tempo de início e fim, região da tela e texto) |
-| Quadros nítidos dos recursos | `public/media/hi-*.webp` e a tabela `const HIRES` no script |
-| Três sites em um | `#telas` no HTML e `public/media/tri-*.webp` (o site capturado no celular, tablet e computador) |
-| Situações, perguntas e números do simulador | botões `#cases` no HTML e, no módulo `calc` do script, a lista `SITU` (perguntas, valores iniciais e o porquê de cada situação) e `VALS` (valores de cada controle) |
-| Números de pesquisa | `#numeros` e `#cem` no HTML (o número, o gráfico, a frase e a fonte de cada um); a troca de frases é o módulo `nums` no script e a distância de rolagem entre uma e outra é o `--step` de `.nums__track` no CSS |
-| Foto do WhatsApp em "Como funciona" | `public/media/gui-av.webp` |
-| "Antes" de cada cena na segunda dobra | objeto `const BEFORE` no script |
-| Sites do portfólio e os stories de cada um | lista `const SITES` no script (campo `st`: etiqueta, frase grande e linha de apoio de cada story) |
-| Recursos com vídeo | lista `const F` no script |
-| Vídeos e imagens | `public/media/` (`-s.mp4` é a versão leve para celular fraco ou internet lenta) |
+| Textos de todas as cenas | `index.html` |
+| Número do WhatsApp | `PHONE` em `src/util.js` e os links `wa.me/5511937654207` no `index.html` |
+| Frases do terminal da entrada | `LINES` em `src/boot.js` |
+| Ramos da busca simulada, concorrentes fictícios e confirmação | `RAMOS` em `src/stage.js` |
+| Tempo de cada passo da busca | linha do tempo em `src/stage.js` (vai de 0 a 10 ao longo da rolagem) |
+| Objeções e respostas | lista `#obj-list` no `index.html` |
+| Sites do portfólio (palavra, nome, frase, cartões e vídeos) | `WORK` em `src/scenes.js` |
+| Conversa do "Como funciona" | `MSG` em `src/scenes.js` |
+| Respostas da pílula azul | `LINES` dentro de `pick()` em `src/scenes.js` |
+| Cores, tamanhos de letra e espaçamentos | variáveis no topo de `src/style.css` |
+| Vídeos e capas dos sites | `public/media/` (`-m` é o celular, `-d` o computador e `-s` a versão leve para internet lenta) |
 | Imagem que aparece ao compartilhar o link | `public/og.jpg` (1200 × 630) |
 
 ## Identidade
 
-- Preto puro, sem brilho colorido, na abertura, no topo e no vídeo; preto também no caso e no simulador; branco e cinza-claro no resto, alternando as dobras.
-- Laranja `#FF5B1F` só no que é destaque: palavras-chave, botões (com texto preto) e a dobra das perdas.
-- Vermelho só para o "antes" e verde só para o resultado bom, para a comparação ficar clara.
-- Unbounded nos títulos e Geist nos textos.
+- Branco infinito em quase tudo; preto só na entrada, no último número e no rodapé.
+- Geist nos textos e Geist Mono nos momentos de "sistema" (terminal, objeções, etiquetas).
+- Verde da Matrix só onde o código aparece. Vermelho da pílula nos botões de ação; azul só na pílula azul.
+- Nenhum texto pequeno: o menor tamanho da página é 16 px, e os títulos vão até 132 px.
 
 ## Bibliotecas
 
-GSAP e Lenis (rolagem suave no computador) por CDN. O Three.js (celular em 3D) só carrega em aparelhos que aguentam e monta a cena enquanto o logo da abertura está parado, para nada engasgar; nos outros o celular é feito em CSS e os recursos saem da tela do mesmo jeito. O CSS sai sem minificação de propósito, para o site publicado ficar idêntico ao que foi testado.
+GSAP com ScrollTrigger (cenas presas na tela e animações) e Lenis (rolagem macia no computador; no celular a rolagem é a nativa). O iPhone e o notebook são feitos em CSS; a chuva de código é um canvas. O CSS sai sem minificação de propósito, para o site publicado ficar idêntico ao que foi testado.
