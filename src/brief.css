@@ -1,0 +1,679 @@
+html:has(dialog.brief[open]) {
+  overflow: hidden;
+}
+
+dialog.brief {
+  --ember: #ff5729;
+  --dim: #b8b6b4;
+  --edge: #373636;
+  color-scheme: dark;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  width: min(880px, 94vw);
+  max-width: none;
+  max-height: 94vh;
+  max-height: 94dvh;
+  border: 1px solid var(--edge);
+  border-radius: 24px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #121212;
+  color: #faf9f6;
+  text-align: left;
+  font: inherit;
+  box-shadow: 0 30px 120px #0009;
+}
+.brief::backdrop {
+  background: #050505bd;
+  backdrop-filter: blur(12px);
+}
+.brief [hidden] {
+  display: none !important;
+}
+.brief :is(input, select, button, a) {
+  font: inherit;
+  letter-spacing: inherit;
+}
+.brief :is(button, a) {
+  color: inherit;
+  text-decoration: none;
+}
+.brief :is(button, a):focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+.brief svg {
+  display: block;
+}
+.brief :is(button, a, .brief-select) svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.brief-layout {
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  min-height: 572px;
+}
+.brief-art {
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  background: #060606;
+  border-right: 1px solid #ffffff12;
+}
+.brief-space {
+  width: 91%;
+  position: absolute;
+  left: 50%;
+  top: 43%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+  background: radial-gradient(closest-side, #e447104d 71%, #f34c1212 85%, transparent);
+}
+.brief-stars {
+  position: absolute;
+  inset: -80%;
+  opacity: 0.65;
+  background:
+    radial-gradient(0.7px 0.7px at 10% 13%, #fffd, transparent) 0 0 / 89px 103px,
+    radial-gradient(0.9px 0.9px at 66% 25%, #fffd, transparent) 0 0 / 173px 157px,
+    radial-gradient(0.7px 0.7px at 79% 83%, #fffb, transparent) 0 0 / 57px 79px,
+    radial-gradient(1px 1px at 41% 33%, #fffa, transparent) 0 0 / 127px 109px;
+}
+.brief-planet {
+  position: absolute;
+  inset: 15%;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 32deg,
+    #671904,
+    #ff5b1a 13%,
+    #fff6c5 24%,
+    #ff5111 34%,
+    #7b2106 51%,
+    #5b210e 78%,
+    #671904
+  );
+  transform: rotate(calc(60deg * var(--stage)));
+}
+.brief-planet::before {
+  content: '';
+  position: absolute;
+  inset: 0.8%;
+  border-radius: inherit;
+  background: radial-gradient(circle at 40% 44%, #060606 52%, #130704 61%, #591904 68%, #ffad54 72%);
+  box-shadow:
+    0 0 25px 2px #ff532327,
+    6px 6px 38px 3px #ff6a1642,
+    5px 3px 130px 27px #ff340d26;
+}
+.brief-planet::after {
+  position: absolute;
+  inset: 55% -37% -27% 19%;
+  content: '';
+  background:
+    radial-gradient(ellipse 30% 1.8%, #ffedb3, #ff861938 60%, transparent),
+    radial-gradient(closest-side, #fff4bc 0%, #ff6916cc 5%, #fe500980 16%, #f4360421 50%, transparent);
+  mix-blend-mode: screen;
+}
+.brief-orbit {
+  position: absolute;
+  width: 100%;
+  overflow: visible;
+}
+.brief-satellite {
+  transform-origin: center;
+  transform: rotate(calc(30deg + var(--stage) * 120deg));
+}
+.brief-brand {
+  margin: 0 24px 48px;
+  text-align: center;
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 520;
+  letter-spacing: -0.055em;
+  line-height: 1.12;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.brief-brand::after {
+  content: '.';
+  color: var(--ember);
+}
+
+.brief-form {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 32px clamp(26px, 4.1vw, 52px) 34px;
+}
+.brief-bar,
+.brief .brief-icon,
+.brief .brief-cta {
+  display: flex;
+  align-items: center;
+}
+.brief-bar {
+  gap: 16px;
+  margin: 0 -6px 36px 0;
+}
+.brief-bar span {
+  font: 500 12px/1.3 var(--mono, monospace);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.brief-step {
+  color: var(--dim);
+  margin-left: auto;
+}
+.brief .brief-icon {
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--edge);
+}
+.brief .brief-icon:hover {
+  background: #ffffff14;
+}
+.brief-back svg {
+  transform: rotate(180deg);
+}
+.brief-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.brief-panel h2 {
+  font-size: clamp(34px, 4vw, 43px);
+  line-height: 1.02;
+  font-weight: 530;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+  margin-bottom: 12px;
+  outline: 0;
+}
+.brief-panel p,
+.brief-panel label {
+  font-size: 15px;
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+  color: var(--dim);
+}
+.brief-panel label {
+  color: inherit;
+  font-weight: 490;
+  margin: 16px 0 7px;
+}
+.brief-panel label span {
+  color: var(--dim);
+  font-weight: 400;
+}
+.brief-panel :is(input, select) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 52px;
+  padding: 0 15px;
+  border-radius: 12px;
+  border: 1px solid var(--edge);
+  background: #191919;
+  color: #fff;
+  font-size: 16px;
+  outline: none;
+}
+.brief-panel input::placeholder,
+.brief-panel select:invalid {
+  color: #a5a3a1;
+}
+.brief-panel :is(input, select):focus {
+  border-color: var(--ember);
+  outline: 2px solid #ff572932;
+}
+.brief-select {
+  position: relative;
+}
+.brief-panel select {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 42px;
+  text-overflow: ellipsis;
+}
+.brief-select svg {
+  position: absolute;
+  top: 16px;
+  right: 14px;
+  pointer-events: none;
+}
+.brief-panel .brief-error {
+  font-size: 14px;
+  margin-top: 5px;
+  color: #ff9477;
+}
+.brief-error:empty {
+  margin-top: 0;
+}
+.brief-panel .brief-message {
+  border-left: 2px solid var(--ember);
+  padding: 5px 0 5px 16px;
+  margin: 14px 0 24px;
+  color: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.brief-actions {
+  margin-top: auto;
+  padding-top: 30px;
+  text-align: center;
+}
+.brief .brief-cta {
+  justify-content: center;
+  gap: 14px;
+  padding: 14px 18px;
+  min-height: 56px;
+  border-radius: 999px;
+  background: var(--ember);
+  color: #100c09;
+  width: 100%;
+  font-size: 16px;
+  font-weight: 630;
+  letter-spacing: -0.025em;
+}
+.brief .brief-cta:hover {
+  background: #ff7144;
+}
+.brief-actions p {
+  margin-top: 12px;
+  font-size: 14px;
+}
+.brief .brief-skip {
+  font-size: 15px;
+  margin: 6px 0 -10px;
+  padding: 12px 8px;
+  color: var(--dim);
+}
+.brief .brief-skip:hover {
+  color: #fff;
+}
+
+.brief-grip {
+  display: none;
+}
+@media (max-height: 610px) {
+  .brief-art {
+    display: none;
+  }
+  .brief-layout {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  dialog.brief {
+    width: min(540px, 94vw);
+  }
+  .brief-form {
+    padding-block: 12px 20px;
+    min-height: auto;
+  }
+  .brief-bar {
+    margin-bottom: 10px;
+  }
+  .brief-panel h2 {
+    font-size: 26px;
+    margin-bottom: 4px;
+  }
+  .brief-actions {
+    padding-top: 18px;
+  }
+}
+@media (max-height: 440px) {
+  .brief-panel label {
+    margin: 6px 0 4px;
+  }
+  .brief-panel :is(input, select) {
+    height: 44px;
+  }
+  .brief-select svg {
+    top: 12px;
+  }
+  .brief-actions {
+    padding-top: 12px;
+  }
+  .brief .brief-cta {
+    min-height: 48px;
+    padding-block: 10px;
+  }
+  .brief-panel .brief-message {
+    margin: 8px 0 12px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brief[open] {
+    animation: brief-in 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .brief[open] .brief-panel {
+    animation: brief-in 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .brief-planet,
+  .brief-satellite {
+    transition: transform 1.1s cubic-bezier(0.26, 0.75, 0.24, 1);
+  }
+  .brief-stars {
+    transition: transform 1.4s ease;
+    transform: translateY(calc(-16px * var(--stage)));
+  }
+  .brief .brief-cta,
+  .brief .brief-icon {
+    transition: background 0.2s;
+  }
+  .brief .brief-cta svg {
+    transition: transform 0.24s;
+  }
+  .brief .brief-cta:hover svg {
+    transform: translateX(3px);
+  }
+  .brief .brief-send:hover svg {
+    transform: translate(2px, -2px);
+  }
+}
+@keyframes brief-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Bottom sheet. Its viewport follows the keyboard, independently of the dock. */
+@media (max-width: 740px) {
+  dialog.brief {
+    --inset: clamp(19px, 6vw, 32px);
+    --dim: #c0bfbe;
+    inset: auto 0 var(--brief-bottom, 0px);
+    width: min(100%, 560px);
+    max-height: calc(var(--brief-height, 100dvh) - max(8px, env(safe-area-inset-top)));
+    margin: 0 auto;
+    border: 0;
+    border-radius: 34px 34px 0 0;
+    background:
+      radial-gradient(ellipse 90% 50% at 100% -5%, #ff551525, transparent),
+      linear-gradient(158deg, #242424f5, #131313f7 52%, #101010fa);
+    box-shadow:
+      inset 0 1px 0 #ffffff38,
+      0 -15px 80px #0008;
+    -webkit-backdrop-filter: saturate(165%) blur(32px);
+    backdrop-filter: saturate(165%) blur(32px);
+    scrollbar-width: none;
+  }
+  .brief::backdrop {
+    background: #0008;
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+  }
+  .brief-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 24px auto auto 1fr;
+    min-height: 0;
+    padding: 0 var(--inset) max(24px, calc(10px + env(safe-area-inset-bottom)));
+  }
+  .brief-form {
+    display: contents;
+  }
+  .brief-grip {
+    display: grid;
+    margin: 0 calc(-1 * var(--inset));
+    place-items: center;
+    touch-action: none;
+    user-select: none;
+    cursor: grab;
+  }
+  .brief-grip::before {
+    content: '';
+    width: 38px;
+    height: 5px;
+    border-radius: 5px;
+    background: #ffffff55;
+  }
+  .brief-grip:active::before {
+    background: #ffffffaa;
+  }
+  .brief-bar {
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
+    gap: 0;
+    margin: 0 -5px;
+    justify-items: center;
+  }
+  .brief-bar #brief-title {
+    font:
+      590 17px/1.25 Geist,
+      system-ui,
+      sans-serif;
+    grid-column: 2;
+    grid-row: 1;
+    letter-spacing: -0.03em;
+    text-transform: none;
+  }
+  .brief-bar .brief-step {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
+    font-size: 11px;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+  .brief-back:not([hidden]) ~ .brief-step {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .brief-back {
+    grid-column: 1;
+  }
+  .brief-close {
+    grid-column: 3;
+  }
+  .brief .brief-icon {
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(148deg, #ffffff16, #ffffff08);
+    border: 1px solid #ffffff15;
+    box-shadow:
+      inset 0 1px 0 #ffffff14,
+      0 3px 9px #0002;
+  }
+  .brief-bar::after {
+    content: '';
+    grid-column: 1 / -1;
+    height: 3px;
+    width: calc(100% - 10px);
+    margin-top: 16px;
+    border-radius: 8px;
+    background:
+      linear-gradient(90deg, #ff4520, #ff9760) no-repeat left / calc((var(--stage) + 1) * 100% / 3) 100%,
+      #ffffff14;
+    mask: linear-gradient(to right, #000 calc(100% - 5px), transparent 0) left / calc((100% + 5px) / 3) 100%;
+  }
+  .brief-art {
+    display: flex;
+    grid-row: 3;
+    height: clamp(84px, 13dvh, 112px);
+    justify-content: start;
+    align-items: center;
+    border: 1px solid #ffffff18;
+    border-radius: 20px;
+    margin-top: 20px;
+    background: radial-gradient(ellipse 80% 160% at 90% 0%, #34170c, #080807 85%);
+  }
+  .brief-space {
+    width: 126px;
+    left: auto;
+    top: 53%;
+    right: -3px;
+    transform: translateY(-50%);
+  }
+  .brief-brand {
+    margin: 0 118px 0 18px;
+    font-size: clamp(22px, 6.5vw, 30px);
+    text-align: left;
+  }
+  .brief-panel {
+    grid-row: 4;
+    min-width: 0;
+    min-height: 406px;
+    padding-top: 24px;
+  }
+  .brief-panel h2 {
+    font-size: clamp(28px, 8vw, 35px);
+    line-height: 1.05;
+    font-weight: 590;
+    margin-bottom: 9px;
+  }
+  .brief-panel label {
+    margin: 15px 0 7px 2px;
+    color: #e4e2e1;
+    font-size: 14px;
+  }
+  .brief-panel :is(input, select) {
+    background: #ffffff0e;
+    color: white;
+    caret-color: #ff895d;
+    border: 1px solid #ffffff13;
+    box-shadow: inset 0 1px 2px #0001;
+    border-radius: 15px;
+    padding-inline-start: 16px;
+    font-size: 17px;
+  }
+  .brief-panel select option {
+    background: #191919;
+  }
+  .brief-panel :is(input, select):focus {
+    background: #ffffff13;
+    border-color: #ff8459;
+  }
+  .brief-panel .brief-message {
+    padding: 16px 18px;
+    margin: 12px 0 16px;
+    background: #ffffff0d;
+    border: 1px solid #ffffff13;
+    border-radius: 19px 19px 4px;
+  }
+  .brief-actions {
+    padding-top: 26px;
+  }
+  .brief .brief-cta {
+    background: linear-gradient(175deg, #ff7547, #ff592d 62%, #ff501f);
+    box-shadow:
+      inset 0 1px 1px #fffa,
+      inset 0 -2px 3px #af22042d,
+      0 6px 28px #fe3c0a20;
+    gap: 10px;
+    font-size: 17px;
+  }
+  .brief :is(button, a):active {
+    scale: 0.965;
+    filter: brightness(1.1);
+  }
+  .brief.brief-short .brief-art {
+    display: none;
+  }
+  .brief.brief-short .brief-panel {
+    min-height: 0;
+    padding-top: 20px;
+  }
+  .brief.brief-short .brief-actions {
+    padding-top: 18px;
+  }
+  .brief.brief-compact .brief-layout {
+    padding-bottom: 10px;
+  }
+  .brief.brief-compact .brief-bar::after {
+    margin-top: 7px;
+  }
+  .brief.brief-compact .brief-panel {
+    padding-top: 9px;
+  }
+  .brief.brief-compact .brief-panel h2 {
+    font-size: 21px;
+    margin-bottom: 4px;
+  }
+  .brief.brief-compact .brief-panel label {
+    margin: 5px 0 3px;
+    font-size: 13px;
+  }
+  .brief.brief-compact :is(input, select) {
+    height: 44px;
+  }
+  .brief.brief-compact .brief-select svg {
+    top: 12px;
+  }
+  .brief.brief-compact .brief-cta {
+    min-height: 46px;
+    padding-block: 8px;
+  }
+  .brief.brief-compact .brief-actions {
+    padding-top: 12px;
+  }
+  .brief.brief-compact .brief-actions p {
+    margin-top: 7px;
+  }
+}
+@media (max-width: 740px) and (prefers-reduced-motion: no-preference) {
+  .brief[open] {
+    animation: brief-sheet 0.42s cubic-bezier(0.17, 0.84, 0.22, 1) backwards;
+  }
+  .brief[open]::backdrop {
+    animation: brief-dim 0.3s ease-out;
+  }
+  .brief[open] .brief-panel {
+    animation: brief-swap 0.35s cubic-bezier(0.18, 0.78, 0.25, 1);
+  }
+  .brief-bar::after {
+    transition: background-size 0.45s cubic-bezier(0.17, 0.84, 0.22, 1);
+  }
+  .brief :is(button, a) {
+    transition:
+      scale 0.2s ease-out,
+      filter 0.2s;
+  }
+  .brief :is(input, select) {
+    transition:
+      border-color 0.18s,
+      background-color 0.18s;
+  }
+}
+@keyframes brief-sheet {
+  from {
+    transform: translateY(101%);
+  }
+}
+@keyframes brief-dim {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes brief-swap {
+  from {
+    opacity: 0;
+    transform: translateX(calc(18px * var(--brief-direction)));
+  }
+}
