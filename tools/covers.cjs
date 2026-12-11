@@ -8,16 +8,15 @@ const css = `
   .identity {width:216px}
   .landing,.hero {height:630px;min-height:0;padding:70px 0 0}
   .hero {padding-top:24px}
-  .hero .lead {font-size:24px;max-width:540px;line-height:1.26;margin-top:28px;color:#fff}
+  .hero .lead {font-size:24px;max-width:540px;line-height:1.26;margin-top:28px;color:#28282d}
   .hero h1 {font-size:100px}
   .intro .tag {display:none}
   .launch {width:88%;gap:18px;grid-template-columns:59fr 41fr}
-  .pitch .tag {font-size:18px;letter-spacing:.06em;color:white;margin-bottom:22px}
+  .pitch .tag {font-size:18px;letter-spacing:.06em;color:#27272d;margin-bottom:22px}
   .landing h1 {font-size:72px;line-height:1.02}
   .example {transform:translateY(-35px)}
   .demo {width:265px}
   .explorer {width:48vw;min-width:0;top:47%}
-  .horizon {bottom:-10%}
 `
 async function render() {
   const { campaigns } = await import('../src/campaigns.js')

@@ -14,6 +14,25 @@ const sectors = [
   'Outro',
 ]
 
+const plans = new Map([
+  [
+    'compra',
+    {
+      label: 'Compra',
+      terms: 'A partir de R$ 800. O site é seu.',
+      interest: 'compra do site a partir de R$ 800',
+    },
+  ],
+  [
+    'assinatura',
+    {
+      label: 'Assinatura',
+      terms: 'R$ 89 por mês, sem taxa de criação.',
+      interest: 'assinatura de R$ 89 por mês, sem taxa de criação',
+    },
+  ],
+])
+
 const arrow = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>'
 
 const orbit = `
@@ -22,12 +41,12 @@ const orbit = `
       <div class="brief-stars"></div>
       <div class="brief-planet"></div>
       <svg class="brief-orbit" viewBox="0 0 100 100" fill="none">
-        <circle cx="50" cy="50" r="44" stroke="white" stroke-opacity=".27" stroke-width=".16"/>
-        <circle cx="50" cy="50" r="47" stroke="white" stroke-opacity=".45" stroke-width=".8" stroke-dasharray=".12 2.34"/>
-        <circle cx="50" cy="50" r="56" stroke="white" stroke-opacity=".17" stroke-width=".12"/>
+        <circle cx="50" cy="50" r="44" stroke="currentColor" stroke-opacity=".27" stroke-width=".16"/>
+        <circle cx="50" cy="50" r="47" stroke="currentColor" stroke-opacity=".45" stroke-width=".8" stroke-dasharray=".12 2.34"/>
+        <circle cx="50" cy="50" r="56" stroke="currentColor" stroke-opacity=".17" stroke-width=".12"/>
         <g class="brief-satellite">
-          <circle cx="50" cy="6" r="3.2" stroke="#fff" stroke-opacity=".7" stroke-width=".17"/>
-          <circle cx="50" cy="6" r="1.5" fill="#fff"/>
+          <circle cx="50" cy="6" r="3.2" fill="white" stroke="currentColor" stroke-opacity=".35" stroke-width=".17"/>
+          <circle cx="50" cy="6" r="1.7" fill="var(--ember)"/>
         </g>
       </svg>
     </div>
@@ -49,6 +68,7 @@ const template = `
       </div>
       <div class="brief-panel">
         <h2>Vamos começar pelo seu negócio.</h2>
+        <p class="brief-plan" id="brief-plan" hidden><strong></strong><span></span></p>
         <label for="brief-name">Nome do negócio</label>
         <input type="text" id="brief-name" name="organization" autocomplete="organization" enterkeyhint="next" required
           maxlength="70" placeholder="Ex. Café Aurora" aria-describedby="brief-name-error" autofocus>
@@ -63,7 +83,7 @@ const template = `
         <p class="brief-error" id="brief-sector-error" role="alert"></p>
         <div class="brief-actions">
           <button class="brief-cta" type="submit">Continuar ${arrow}</button>
-          <p>Você só paga se aprovar o site.</p>
+          <p>Prévia totalmente grátis em até 24 horas.</p>
         </div>
       </div>
       <div class="brief-panel" hidden>
@@ -183,6 +203,8 @@ export function initBrief({ campaign, phone }) {
   const instagram = get('#brief-instagram')
   const back = get('.brief-back')
   const send = get('.brief-send')
+  const planNote = get('#brief-plan')
+  let plan
   let current = 0
   let trigger
 
@@ -216,12 +238,9 @@ export function initBrief({ campaign, phone }) {
     if (instagram.value.trim() && !/^(?!\.)(?!.*\.\.)(?!.*\.$)[\w.]{1,30}$/.test(handle)) {
       return error(instagram, 'Confira o @ do Instagram ou deixe o campo em branco.')
     }
-    const lines = [
-      'Oi, Codem! Quero a prévia grátis do meu site.',
-      '',
-      'Negócio: ' + name.value.trim(),
-      'Ramo: ' + sector.value,
-    ]
+    const lines = ['Oi, Codem! Quero a prévia grátis do meu site.']
+    if (plan) lines.push('Tenho interesse na ' + plan.interest + '.')
+    lines.push('', 'Negócio: ' + name.value.trim(), 'Ramo: ' + sector.value)
     if (handle) lines.push('Instagram: @' + handle)
     const message = lines.join('\n')
     get('.brief-message').textContent = message
@@ -272,6 +291,12 @@ export function initBrief({ campaign, phone }) {
     event?.preventDefault?.()
     if (dialog.open) return
     trigger = event?.currentTarget instanceof HTMLElement ? event.currentTarget : document.activeElement
+    plan = plans.get(trigger?.dataset?.plan)
+    planNote.hidden = !plan
+    get('#brief-plan strong').textContent = plan?.label || ''
+    get('#brief-plan span').textContent = plan?.terms || ''
+    if (plan) dialog.setAttribute('aria-describedby', 'brief-plan')
+    else dialog.removeAttribute('aria-describedby')
     ;[name, sector, instagram].forEach((input) => error(input))
     updateBrand()
     showStep(0)

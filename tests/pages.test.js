@@ -34,7 +34,9 @@ for (const c of [null, ...campaigns]) {
     assert.equal(new Set(ids).size, ids.length)
     for (const [, id] of page.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.includes(id), id)
     for (const [, file] of page.matchAll(/(?:src|href|poster)="(\/[^"]+)"/g)) {
-      assert.ok(statSync(join('dist', file)).size > 0, file)
+      const [path, anchor] = file.split('#')
+      assert.ok(statSync(join('dist', path)).size > 0, path)
+      if (anchor) assert.ok(html(path).includes(`id="${anchor}"`), file)
     }
     for (const [, base] of page.matchAll(/data-file="(.*?)"/g)) {
       for (const end of ['.mp4', '-s.mp4']) {
@@ -43,7 +45,8 @@ for (const c of [null, ...campaigns]) {
     }
     if (!c) return
     assert.ok(page.includes(`data-campaign="${c.slug}" data-label="${c.label}"`))
-    assert.ok(page.includes(c.headline.slice(0, -1)))
+    const headline = page.match(/<h1>(.*?)<\/h1>/s)?.[1].replace(/<[^>]+>/g, '')
+    assert.equal(headline, c.headline + c.mobile.title)
     assert.ok(page.includes(c.faq[0]) && page.includes(c.faq[1]))
     assert.equal(c.steps.length, 3)
     assert.equal(c.options.length, 3)
@@ -99,4 +102,83 @@ test('o celular tem abas, textos e demonstrações próprios', () => {
     assert.equal(c.mobile.chapters.length, 3)
     assert.ok(page.includes('Marca fictícia'))
   }
+})
+
+test('a abertura fica na home, antes das duas conversas e da simulação de pedido', () => {
+  assert.match(home, /id="prelude"/)
+  assert.match(home, /data-replay/)
+  const ids = ['a-noite', 'vitrine', 'pedido', 'projetos']
+  const positions = ids.map((id) => home.indexOf(`id="${id}"`))
+  assert.ok(positions.every((p, i) => p > 0 && (!i || p > positions[i - 1])))
+  assert.equal(home.match(/class="night-message"/g)?.length, 2)
+  assert.equal(home.match(/name="cor-lua"/g)?.length, 3)
+  for (const { slug } of campaigns) {
+    assert.ok(home.includes(`data-example="${slug}"`))
+    assert.equal(home.split(`name="choice-${slug}"`).length, 4)
+    assert.doesNotMatch(html(slug), /id="prelude"|data-replay/)
+  }
+})
+
+test('nove segmentos têm três imagens, opções e identidade próprias', () => {
+  const titles = new Set()
+  for (const { slug, brand } of campaigns) {
+    if (slug === 'restaurantes') continue
+    const page = html(slug)
+    titles.add(page.match(/<h2 id="peek-title">(.*?)<\/h2>/)?.[1])
+    assert.ok(page.includes('id="por-dentro"'))
+    assert.equal(page.match(/class="album-page"/g)?.length, 3)
+    assert.equal(page.match(/name="explore"/g)?.length, 3)
+    assert.ok(page.includes(`</svg>${brand}</b>`))
+    for (const number of [1, 2]) assert.ok(page.includes(`/art/detalhes/${slug}-${number}.webp`))
+  }
+  assert.equal(titles.size, 9)
+  assert.ok(!titles.has(undefined))
+})
+
+test('o cardápio oferece busca por voz e texto, pedido de exemplo e pizza 3D sob demanda', () => {
+  const page = html('restaurantes')
+  for (const marker of [
+    'href="#cardapio"',
+    'id="br-query"',
+    'class="br-mic"',
+    'data-pizza',
+    'class="br-order"',
+  ]) {
+    assert.ok(page.includes(marker), marker)
+  }
+  assert.doesNotMatch(page, /model-viewer.*\.js|\.glb"/)
+  const file = readFileSync('dist/models/margherita.glb')
+  assert.equal(file.toString('ascii', 0, 4), 'glTF')
+  assert.equal(file.readUInt32LE(4), 2)
+  assert.equal(file.readUInt32LE(8), file.length)
+  const gltf = JSON.parse(file.toString('utf8', 20, 20 + file.readUInt32LE(12)))
+  assert.ok(gltf.meshes.length)
+  assert.ok(gltf.images.length)
+  assert.ok(gltf.images.every((image) => !image.uri))
+})
+
+test('a compra, a assinatura e a parceria ficam disponíveis nas onze rotas', () => {
+  for (const slug of ['', ...campaigns.map((c) => c.slug)]) {
+    const page = html(slug)
+    for (const marker of [
+      'id="planos"',
+      'href="#planos"',
+      'class="partner-link"',
+      'id="parceiros"',
+      'data-plan="compra"',
+      'data-plan="assinatura"',
+      'R$ 800',
+      'R$ 89 por mês',
+      'prévia grátis em até 24 horas',
+      'sem taxa de criação',
+    ]) {
+      assert.ok(page.includes(marker), slug + ' ' + marker)
+    }
+    assert.doesNotMatch(
+      page,
+      /Sem mensalidade da Codem|Codem não cobra mensalidade|mensalidade de manutenção/i,
+    )
+    assert.ok(!page.includes('horizonte.webp'))
+  }
+  assert.ok(home.includes('/art/astronauta-luz.webp'))
 })

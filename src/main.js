@@ -1,7 +1,12 @@
+import { initOffers } from './offers-ui.js'
+import { initShowcase } from './showcase-ui.js'
+import { initPrelude } from './prelude.js'
+import { initLaunch } from './launch-motion.js'
 import { mobileNavigation, compact } from './mobile.js'
 import { findSegment } from './search.js'
 import { initBrief } from './brief.js'
 import { phone } from './brand.js'
+import { initJourney } from './journey-ui.js'
 import { initSpace } from './space.js'
 
 const $ = (selector, parent = document) => parent.querySelector(selector)
@@ -310,7 +315,7 @@ function reveals() {
       for (const { target, isIntersecting } of entries) {
         if (!isIntersecting) continue
         observer.unobserve(target)
-        if (!reduced.matches)
+        if (!reduced.matches && !(compact.matches && target.querySelector('.app-title')))
           target.animate(
             [
               { opacity: 0, transform: 'translateY(32px)' },
@@ -327,54 +332,26 @@ function reveals() {
 
 mobileNavigation(reduced)
 navigation()
+initOffers(reduced)
 media()
 gallery()
 directory()
 reveals()
-if (slug) demonstration()
-else {
-  midnight()
-  initSpace(reduced)
-}
-
-function midnight() {
-  const night = $('.night')
-  const buttons = $$('.compare button')
-  const photo = $('.city')
-  let manual = false
-  let pending = false
-  function select(index) {
-    night.classList.toggle('show-after', index === 1)
-    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(index === i)))
-    for (const selector of ['.versions p', '.note']) {
-      $$(selector, night).forEach((el, i) => (el.hidden = index !== i))
+if (slug) {
+  if (slug === 'restaurantes') {
+    import('./menu-ui.js').then(({ initMenu }) => initMenu())
+    const trigger = $('[data-pizza]')
+    const launch = async () => {
+      const { openPizza } = await import('./pizza.js')
+      openPizza(trigger)
     }
-  }
-  buttons.forEach((button, i) =>
-    button.addEventListener('click', () => {
-      manual = true
-      select(i)
-    }),
-  )
-  function update() {
-    pending = false
-    const bounds = night.getBoundingClientRect()
-    if (bounds.top > innerHeight || bounds.bottom < 0 || reduced.matches) return
-    const fraction = (innerHeight - bounds.top) / (innerHeight + bounds.height)
-    photo.style.transform = 'scale(' + (1 + fraction * 0.09) + ')'
-    if (!manual && !compact.matches) {
-      const next = bounds.top < -innerHeight * 0.13
-      if (night.classList.contains('show-after') !== next) select(Number(next))
-    }
-  }
-  window.addEventListener(
-    'scroll',
-    () => {
-      if (pending) return
-      pending = true
-      requestAnimationFrame(update)
-    },
-    { passive: true },
-  )
-  update()
+    trigger.addEventListener('click', launch)
+    if (new URLSearchParams(location.search).get('demo') === 'pizza') launch()
+  } else initShowcase(reduced)
+  initLaunch(reduced)
+  demonstration()
+} else {
+  initJourney(reduced)
+  const onReveal = initSpace(reduced)
+  initPrelude({ reduced, onReveal })
 }

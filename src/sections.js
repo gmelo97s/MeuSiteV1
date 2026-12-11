@@ -162,8 +162,8 @@ const process = [
     'Em até 24 horas você recebe uma prévia grátis no WhatsApp. Abra no celular, teste e diga o que gostaria de mudar.',
   ],
   [
-    'Aprove antes de pagar.',
-    'Com o valor combinado, a gente ajusta e coloca o site no ar. Você confere tudo funcionando e só paga se aprovar. Sem mensalidade da Codem.',
+    'Escolha como contratar.',
+    'Gostou da prévia? Você pode comprar o site ou assinar por mês. A gente combina os detalhes com você e coloca o site no ar.',
   ],
 ]
 
@@ -211,7 +211,7 @@ export function steps() {
 const questions = [
   [
     'Quanto custa um site da Codem?',
-    'A prévia é grátis. O preço do projeto depende das páginas, funções e integrações que você precisa. Combinamos o valor pelo WhatsApp antes de seguir com a versão final.',
+    'A compra do site completo começa em R$ 800. A assinatura custa R$ 89 por mês, sem taxa de criação. Nos dois formatos, a prévia é grátis e chega em até 24 horas.',
   ],
   [
     'O que eu recebo em 24 horas?',
@@ -219,11 +219,11 @@ const questions = [
   ],
   [
     'E se eu não gostar da prévia?',
-    'Você pode pedir ajustes ou parar por aí, sem custo. O pagamento só acontece depois que você aprovar o site no ar.',
+    'Você pode pedir ajustes ou parar por aí, sem custo. Você só paga se aprovar e decidir seguir.',
   ],
   [
-    'Tem mensalidade?',
-    'A Codem não cobra mensalidade. Você paga uma vez pelo projeto. Pode ser por Pix, cartão ou parcelado.',
+    'O site fica comigo?',
+    'Na compra, sim. Você paga pelo projeto e se torna dono do site. Na assinatura, o site fica disponível para você enquanto a assinatura estiver ativa.',
   ],
   [
     'Quem cuida do domínio e da hospedagem?',
@@ -265,41 +265,4 @@ export function film() {
       </details>
     </div>
   </dialog>`
-}
-
-export function night() {
-  return `<section class="night" id="a-noite" aria-label="Uma compra depois do expediente">
-    <div class="late">
-      <img src="/art/noite.webp" alt="" class="city" width="1672" height="941" loading="lazy">
-      <div class="wrap">
-        <div class="story">
-          ${tag('São Paulo &nbsp; / &nbsp; 23h47')}
-          <h2>Sua loja fechou.<br>Sua cliente, não<i>.</i></h2>
-          <div class="versions" aria-live="polite">
-            <p>A Júlia viu uma bolsa no seu Instagram. Pra saber quanto custa e quais cores tem, precisa esperar você acordar.</p>
-            <p hidden>No seu site, a Júlia viu o preço, conferiu as medidas e escolheu a cor. Olha a mensagem que espera por você de manhã.</p>
-          </div>
-          <div class="compare" role="group" aria-label="Comparar a experiência de compra">
-            <button aria-pressed="true">Sem site</button>
-            <button aria-pressed="false">Com a Codem</button>
-          </div>
-        </div>
-        <div class="notification" aria-live="polite">
-          <div class="note">
-            <img src="/art/lojas.webp" alt="" width="50" height="50" loading="lazy">
-            <div><strong>Júlia</strong><time>23:47</time>
-              <p>Oi! Quanto custa essa bolsa? Tem marrom?</p>
-            </div>
-          </div>
-          <div class="note" hidden>
-            <img src="/art/lojas.webp" alt="" width="50" height="50" loading="lazy">
-            <div><strong>Júlia</strong><time>23:49</time>
-              <p>Oi! Quero a Bolsa Lua na cor café. Vocês entregam na Bela Vista?</p>
-            </div>
-          </div>
-          <small>Conversa ilustrativa</small>
-        </div>
-      </div>
-    </div>
-  </section>`
 }

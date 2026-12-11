@@ -19,12 +19,12 @@ main:not([data-campaign='']) .directory {
     --header: calc(66px + var(--safe-top));
     --floor: calc(86px + var(--safe-bottom));
     --gutter: 5.6vw;
-    --glass: linear-gradient(150deg, #ffffff1e, #ffffff08), #171717a8;
-    --edge: inset 0 0 0 1px #ffffff20, inset 0 1px 1px #ffffff27, 0 6px 24px #0005;
+    --glass: linear-gradient(150deg, #ffffffad, #ffffff48), #f4f4f6a1;
+    --edge: inset 0 0 0 1px #1010150b, inset 0 1px 1px #ffffffbf, 0 4px 20px #15131d19;
     scroll-behavior: auto;
   }
   [data-mobile] body {
-    background: #030303;
+    background: white;
   }
   [data-mobile] :is(a, button) {
     -webkit-user-select: none;
@@ -81,7 +81,7 @@ main:not([data-campaign='']) .directory {
     gap: 1.5px;
   }
   .header .switches button[aria-pressed='true'] {
-    background: linear-gradient(150deg, #61361e9e, #391e12ab);
+    background: #efeff1;
   }
   [data-mobile] #menu span {
     width: 17px;
@@ -90,7 +90,7 @@ main:not([data-campaign='']) .directory {
   [data-mobile] .header nav.visible {
     top: calc(var(--header) + 4px);
     max-height: calc(100dvh - var(--header) - var(--floor) - 6px);
-    background: #141414dd;
+    background: #ffffffef;
     backdrop-filter: blur(28px) saturate(190%);
     box-shadow: var(--edge);
     border: none;
@@ -125,7 +125,7 @@ main:not([data-campaign='']) .directory {
     inset: -24px -20vw calc(-14px - var(--safe-bottom));
     z-index: -1;
     pointer-events: none;
-    background: linear-gradient(transparent, #070707ad);
+    background: linear-gradient(transparent, #ffffffbe);
   }
   .stations {
     display: flex;
@@ -140,7 +140,7 @@ main:not([data-campaign='']) .directory {
     position: absolute;
     width: calc((100% - 10px) / 3);
     height: calc(100% - 10px);
-    background: #ffffff21;
+    background: #e4e4e9b8;
     box-shadow: inset 0 1px 1px #ffffff20;
     border-radius: 34px;
     transform: translateX(calc(100% * var(--tab)));
@@ -158,7 +158,7 @@ main:not([data-campaign='']) .directory {
     font-size: 10.5px;
     font-weight: 530;
     letter-spacing: -0.018em;
-    color: #edecea;
+    color: #414145;
   }
   .stations .icon {
     width: 23px;
@@ -166,7 +166,7 @@ main:not([data-campaign='']) .directory {
     stroke-width: 1.8;
   }
   .stations [aria-current] {
-    color: #ff8960;
+    color: #101012;
   }
   .stations [aria-current] .icon {
     stroke-width: 2.2;
@@ -187,7 +187,7 @@ main:not([data-campaign='']) .directory {
     padding-inline: clamp(15px, 4.4vw, 23px);
     box-shadow:
       inset 0 1px 2px #ffffff62,
-      0 4px 24px #e74b1d29;
+      0 4px 20px #15151a26;
   }
   .dock .icon {
     flex-shrink: 0;
@@ -271,13 +271,16 @@ main:not([data-campaign='']) .directory {
     border-radius: 32px;
     font-weight: 540;
     font-size: 14px;
-    background-color: #0907047d;
+    background-color: #ffffffd9;
+    color: #18181a;
+    border: 1px solid #15151a23;
+    box-shadow: var(--edge);
   }
   [data-mobile] .watch > span {
     border: none;
     width: 14px;
     background: none;
-    color: white;
+    color: #151517;
   }
   [data-mobile] .watch .play {
     width: 100%;
@@ -289,7 +292,7 @@ main:not([data-campaign='']) .directory {
   [data-mobile] .watch small {
     display: inline;
     font: 480 13px Geist;
-    color: #e1dfdf;
+    color: #505056;
     margin-left: 0;
     letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
@@ -298,7 +301,6 @@ main:not([data-campaign='']) .directory {
     order: 2;
     display: block;
     margin: clamp(17px, 2.6svh, 26px) 10px 0;
-    text-shadow: 0 1px 10px #000;
   }
   .mobile-pitch p {
     font-size: clamp(21px, 6vw, 29px);
@@ -309,10 +311,10 @@ main:not([data-campaign='']) .directory {
   .mobile-pitch span {
     font-size: clamp(15px, 4.2vw, 18px);
     line-height: 1.6;
-    color: #d1cfcd;
+    color: #4a4a50;
   }
   [data-mobile] .space::after {
-    background: linear-gradient(to top, #030303 1%, #030303be 17%, transparent 33%);
+    background: linear-gradient(to top, #fff 1%, #ffffffcf 15%, transparent 30%);
   }
   [data-mobile] .explorer {
     top: 47%;
@@ -322,12 +324,12 @@ main:not([data-campaign='']) .directory {
     min-width: 0;
     translate: -50% -50%;
   }
-  [data-mobile] .horizon {
-    width: 180%;
-    height: 64%;
-    left: -55%;
-    bottom: 12%;
-    mask-image: linear-gradient(transparent, #000 25%, #000 68%, transparent);
+  [data-mobile] .ground {
+    left: 5%;
+    top: 69%;
+    width: 90%;
+    height: 5%;
+    filter: blur(4px);
   }
   [data-mobile] .end {
     padding-bottom: var(--floor);
@@ -364,7 +366,7 @@ main:not([data-campaign='']) .directory {
   [data-mobile] .directory {
     min-height: 100svh;
     padding: calc(var(--header) + 15px) 0 calc(var(--floor) + 16px);
-    background: #080808;
+    background: #fff;
   }
   [data-mobile] .section-heading .app-title {
     display: block;
@@ -383,7 +385,7 @@ main:not([data-campaign='']) .directory {
     gap: 10px;
   }
   [data-mobile] .work .watch {
-    background-color: #161616;
+    background-color: #f1f1f3;
     padding: 0 14px;
     height: 39px;
     gap: 7px;
@@ -477,6 +479,7 @@ main:not([data-campaign='']) .directory {
     box-shadow: var(--edge);
   }
   [data-mobile] .enlarge {
+    color: white;
     left: auto;
     right: 12px;
   }
@@ -544,7 +547,7 @@ main:not([data-campaign='']) .directory {
     line-height: 1.16;
   }
   .mobile-project span {
-    color: #bbb8b6;
+    color: #505054;
     font-size: 14px;
     letter-spacing: -0.01em;
   }
@@ -559,7 +562,7 @@ main:not([data-campaign='']) .directory {
     letter-spacing: -0.024em;
     font-weight: 400;
     text-wrap: balance;
-    color: #dedbd9;
+    color: #404044;
     margin: 8px auto 0;
     max-width: 34ch;
   }
@@ -625,7 +628,7 @@ main:not([data-campaign='']) .directory {
   [data-mobile] .finder label {
     padding: 0 13px;
     border-radius: 14px;
-    background: #202021;
+    background: #f2f2f6;
     border-color: transparent;
     gap: 10px;
   }
@@ -633,7 +636,7 @@ main:not([data-campaign='']) .directory {
     border-color: var(--accent);
   }
   [data-mobile] .finder label .icon {
-    color: #b4b4b6;
+    color: #606066;
   }
   [data-mobile] .finder input {
     height: 44px;
@@ -699,7 +702,7 @@ main:not([data-campaign='']) .directory {
 @media (max-width: 740px) {
   [data-mobile] .header nav .mobile-chat {
     display: flex;
-    color: #ff9267;
+    color: #111;
   }
   [data-mobile] .app-title {
     line-height: 1.05;
@@ -784,7 +787,7 @@ main:not([data-campaign='']) .directory {
     padding-block: 54px;
   }
   [data-mobile] .questions > div:last-child {
-    background: #151515;
+    background: #f4f4f7;
     border-radius: 22px;
     padding: 0 19px;
   }
@@ -797,7 +800,7 @@ main:not([data-campaign='']) .directory {
   [data-mobile] .questions a {
     border: 0;
     box-shadow: var(--edge);
-    background: #191919;
+    background: #f9f9fb;
     padding: 6px 16px 6px 7px;
     border-radius: 40px;
     margin-bottom: 27px;
@@ -840,27 +843,6 @@ main:not([data-campaign='']) .directory {
   }
   [data-mobile] .end .number .icon {
     width: 12px;
-  }
-  [data-mobile] .story .compare {
-    width: 100%;
-    max-width: 360px;
-  }
-  [data-mobile] .story .compare button {
-    width: 50%;
-  }
-  [data-mobile] .story .versions {
-    min-height: 5.7em;
-    margin: 17px 0;
-  }
-  [data-mobile] .night {
-    padding-top: 40px;
-  }
-  [data-mobile] .notification {
-    margin-top: clamp(182px, 53vw, 344px);
-    min-height: 137px;
-  }
-  [data-mobile] .notification small {
-    margin: 6px 12px;
   }
 }
 

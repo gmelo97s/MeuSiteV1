@@ -1,7 +1,11 @@
+import { offers, partnerLink, partnerPanel } from './offers.js'
+import { showcase } from './showcase.js'
+import { menu } from './menu.js'
 import { campaigns } from './campaigns.js'
 import { icon, brand, tag, play, cta, phone } from './brand.js'
-import { portfolio, steps, directory, faq, film, night } from './sections.js'
-import { landing } from './landing.js'
+import { portfolio, steps, directory, faq, film } from './sections.js'
+import { journey } from './journey.js'
+import { landing, moment } from './landing.js'
 
 function header(campaign) {
   return `<a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -22,8 +26,11 @@ function header(campaign) {
               .join('')}
             </div>
           </details>
+          ${campaign ? '' : '<a class="nav-brasa" href="/restaurantes/#cardapio">Cardápio 3D</a>'}
           <a href="#como-funciona">Como funciona</a>
+          <a href="#planos">Planos</a>
           <a href="#duvidas">Dúvidas</a>
+          ${partnerLink}
           <a class="mobile-chat" href="https://wa.me/${phone}" target="_blank" rel="noopener noreferrer">Falar no WhatsApp ${icon('up')}</a>
         </nav>
         <a class="contact" href="https://wa.me/${phone}?text=Oi%2C%20Codem!%20Quero%20conversar%20sobre%20um%20site." target="_blank" rel="noopener noreferrer">Fale com a gente ${icon('up')}</a>
@@ -35,14 +42,15 @@ function header(campaign) {
 function hero() {
   return `<section class="hero" aria-labelledby="titulo">
     <div class="space" aria-hidden="true">
-      <img class="horizon" src="/art/horizonte.webp" width="1672" height="941" alt="" fetchpriority="high">
+      <div class="ground"></div>
       <canvas class="stars"></canvas>
       <div class="explorer">
         <div class="suit">
-          <img width="1254" height="1254" class="astronaut" src="/art/astronauta.webp" fetchpriority="high" alt="">
+          <img width="1254" height="1254" class="astronaut" src="/art/astronauta-luz.webp" fetchpriority="high" alt="">
           <canvas class="ascii"></canvas>
         </div>
       </div>
+      <canvas class="orbit-front"></canvas>
     </div>
     <div class="wrap intro">
       ${tag('Estúdio de web design')}
@@ -51,7 +59,7 @@ function hero() {
         <p>Veja seu site antes de pagar.</p>
         <span>Prévia grátis em até 24 horas.</span>
       </div>
-      <p class="lead">Criamos sites sob medida para vender mais. <br>Receba sua prévia grátis em até <strong>24 horas.</strong></p>
+      <p class="lead">Criamos sites sob medida. Você compra ou assina. <br>Veja a prévia grátis em até <strong>24 horas.</strong></p>
       <div class="actions">
         ${cta()}
         <button class="watch" data-film><span>${play}</span><b>Ver showreel</b><em>Ver filme</em> <small>00:24</small></button>
@@ -79,14 +87,15 @@ function dock() {
   </nav>`
 }
 
-function footer() {
+function footer(campaign) {
   return `<footer class="end">
     <div class="wrap">
       <div class="closing">
         ${tag('Prévia grátis em até 24h')}
-        <h2>Primeiro, veja.<br>Depois, decida<i>.</i></h2>
+        <h2>Sua marca.<br>Na tela do cliente<i>.</i></h2>
         ${cta('Quero ver meu site')}
       </div>
+      ${campaign ? '' : `<button class="replay" data-replay>${play} Rever abertura</button>`}
       <div class="colophon">
         <a href="/" class="identity" aria-label="Codem, início">${brand}</a>
         <a class="number" href="https://wa.me/${phone}" target="_blank" rel="noopener noreferrer">WhatsApp &nbsp; ${phone.replace(/^55(\d{2})(\d{5})(\d{4})$/, '($1) $2-$3')} ${icon('up')}</a>
@@ -107,7 +116,17 @@ export function render(template, campaign, origin = '') {
   const description = campaign
     ? campaign.lead + ' Prévia grátis em até 24 horas.'
     : 'A Codem cria sites sob medida para o seu negócio. Receba uma prévia grátis em até 24 horas pelo WhatsApp e só pague se aprovar.'
-  const head = `<title>${title}</title>
+  const firstPaint = campaign
+    ? ''
+    : `<script>
+    try {
+      if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches && sessionStorage.getItem('codem:abertura:1') !== '1') {
+        document.documentElement.setAttribute('data-prelude','')
+        setTimeout(function(){document.documentElement.removeAttribute('data-prelude')}, 4000)
+      }
+    } catch {}
+  </script>`
+  const head = `${firstPaint}<title>${title}</title>
     <meta name="description" content="${description}">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="pt_BR">
@@ -122,17 +141,19 @@ export function render(template, campaign, origin = '') {
     <meta property="og:image:alt" content="${title}">
     <meta name="twitter:image" content="${cover}">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="preload" as="image" fetchpriority="high" href="/art/${campaign?.slug || 'astronauta'}.webp">`
-  const body = `${header(campaign)}
+    <link rel="preload" as="image" fetchpriority="high" href="/art/${campaign?.slug || 'astronauta-luz'}.webp">`
+  const body = `${campaign ? '' : '<dialog id="prelude" aria-label="Abertura da Codem"></dialog>'}${header(campaign)}
     <main id="conteudo" data-campaign="${campaign?.slug || ''}" data-label="${campaign?.label || ''}">
-      ${campaign ? landing(campaign) : hero() + night()}
+      ${campaign ? landing(campaign) + (campaign.slug === 'restaurantes' ? menu() : showcase(campaign)) + moment(campaign) : hero() + journey(campaigns)}
       ${portfolio(campaign)}
       ${directory(campaigns, campaign)}
       ${steps()}
+      ${offers()}
       ${faq(campaign)}
     </main>
-    ${footer()}
+    ${footer(campaign)}
     ${dock()}
+    ${partnerPanel()}
     ${film()}`
   return template.replace('<!--codem-head-->', () => head).replace('<!--codem-body-->', () => body)
 }

@@ -1,4 +1,9 @@
+@import './offers.css';
+@import './showcase.css';
+@import './menu.css';
+@import './prelude.css';
 @import './sections.css';
+@import './journey.css';
 @import './landing.css';
 @font-face {
   font-family: Geist;
@@ -17,7 +22,7 @@
   --ink: #090909;
   --white: #f8f7f5;
   --grey: #b3b1af;
-  --line: #ffffff29;
+  --line: #10101525;
   --mono: Mono, monospace;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --gutter: clamp(24px, 6.2vw, 132px);
@@ -32,8 +37,8 @@
   padding: 0;
 }
 html {
-  background: #030303;
-  color: var(--white);
+  background: #fff;
+  color: var(--ink);
   font:
     16px/1.5 Geist,
     Arial,
@@ -165,7 +170,7 @@ h2 {
 }
 .header nav {
   gap: clamp(23px, 3.1vw, 64px);
-  color: #e4e2e0;
+  color: #252526;
 }
 .header nav a,
 .header nav summary {
@@ -197,12 +202,12 @@ h2 {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 4px;
-  background: #121212f7;
+  background: #fffffff7;
   border: 1px solid var(--line);
   padding: 12px;
   border-radius: 24px;
   width: 500px;
-  box-shadow: 0 18px 90px #000b;
+  box-shadow: 0 18px 76px #0002;
 }
 .dropdown-menu a {
   display: flex;
@@ -214,7 +219,7 @@ h2 {
 }
 .dropdown-menu a:hover,
 .dropdown-menu a[aria-current] {
-  background: #ffffff0b;
+  background: #00000009;
 }
 .dropdown-menu img {
   border-radius: 8px;
@@ -228,7 +233,7 @@ h2 {
 .contact {
   justify-self: end;
   gap: 18px;
-  border: 1px solid #ffffff60;
+  border: 1px solid #14141845;
   padding: 0 21px;
   height: clamp(45px, 3.5vw, 58px);
   border-radius: 48px;
@@ -240,8 +245,8 @@ h2 {
   width: 17px;
 }
 .contact:hover {
-  background: #fff;
-  color: #111;
+  background: #111;
+  color: #fff;
 }
 #menu {
   display: none;
@@ -255,7 +260,7 @@ h2 {
   letter-spacing: 0.105em;
 }
 .tag {
-  color: #d3d1cf;
+  color: #39393d;
   display: flex;
   align-items: center;
   gap: 14px;
@@ -276,11 +281,11 @@ h2 {
   align-items: center;
   gap: clamp(20px, 2.1vw, 36px);
   border-radius: 50px;
-  color: #120802;
-  background: var(--accent);
+  color: #fff;
+  background: #101011;
   box-shadow:
     inset 0 1px 1px #ffffff56,
-    0 6px 34px #ff531829;
+    0 6px 25px #14141720;
   height: clamp(58px, 4.55vw, 80px);
   padding: 0 clamp(26px, 2.05vw, 38px);
   font-size: clamp(16px, 1.22vw, 23px);
@@ -297,8 +302,8 @@ h2 {
   transition: transform 0.3s var(--ease);
 }
 .action:hover {
-  background: #ff7645;
-  box-shadow: 0 2px 42px #ff4e294a;
+  background: #2b2b2d;
+  box-shadow: 0 8px 34px #14141732;
   transform: translateY(-2px);
 }
 .action:hover .icon,
@@ -309,14 +314,14 @@ h2 {
   transform: scale(0.98);
 }
 .action:focus-visible {
-  outline-color: #fff;
+  outline-color: #121215;
 }
 
 /* Abertura */
 .hero {
   position: relative;
   isolation: isolate;
-  background: #020202;
+  background: #fff;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -334,20 +339,21 @@ h2 {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, #030303 0%, #0303036e 8%, transparent 21%);
+  background: linear-gradient(to top, white 0%, transparent 15%);
   pointer-events: none;
 }
-.horizon {
+
+.ground {
   position: absolute;
-  left: -3%;
-  bottom: -6%;
-  width: 106%;
-  max-width: none;
-  height: 105%;
-  object-fit: fill;
-  transform-origin: 60% 73%;
+  left: 46%;
+  top: 80%;
+  width: 56%;
+  height: 8%;
+  background: radial-gradient(ellipse at center, #20232836 0%, #55565f15 37%, transparent 68%);
+  filter: blur(8px);
 }
-.stars {
+.stars,
+.orbit-front {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -396,7 +402,7 @@ h2 {
   margin-left: -0.047em;
 }
 .lead {
-  color: #cbc8c6;
+  color: #4a4a4e;
   font-size: clamp(17px, 1.38vw, 25px);
   line-height: 1.46;
   margin-top: clamp(24px, 2.3vw, 44px);
@@ -405,7 +411,7 @@ h2 {
   text-wrap: pretty;
 }
 .lead strong {
-  color: var(--white);
+  color: #101013;
   font-weight: 550;
 }
 .actions {
@@ -427,7 +433,7 @@ h2 {
 .return {
   display: grid;
   place-items: center;
-  border: 1px solid #ffffff60;
+  border: 1px solid #14141845;
   border-radius: 50%;
   width: clamp(40px, 3.15vw, 68px);
   aspect-ratio: 1;
@@ -443,12 +449,12 @@ h2 {
 .watch:hover span,
 .scrollhint:hover span,
 .return:hover {
-  background: #fff;
-  color: #111;
+  background: #111;
+  color: #fff;
   transform: scale(1.08);
 }
 .watch small {
-  color: #a8a6a6;
+  color: #59595d;
   letter-spacing: 0;
   margin-left: -4px;
 }
@@ -461,7 +467,7 @@ h2 {
   align-items: center;
   justify-content: space-between;
   font-size: clamp(10px, 0.8vw, 14px);
-  color: #e3dedc;
+  color: #343438;
 }
 .console b {
   font-weight: inherit;
@@ -476,7 +482,7 @@ h2 {
 }
 .scrollhint span {
   width: 35px;
-  border-color: #ffffff49;
+  border-color: #1212144a;
 }
 .scrollhint .icon {
   width: 16px;
@@ -558,6 +564,15 @@ h2 {
     min-height: clamp(660px, 100svh, 86vw);
   }
 }
+@media (min-width: 931px) and (max-width: 1160px) {
+  .header nav {
+    gap: clamp(13px, 1.75vw, 20px);
+  }
+  .header-row:has(.nav-brasa) {
+    display: flex;
+    justify-content: space-between;
+  }
+}
 @media (max-width: 930px) {
   :root {
     --header: 78px;
@@ -577,10 +592,10 @@ h2 {
     display: none;
     align-items: stretch;
     padding: 12px 22px;
-    background: #121212fa;
+    background: #fffffffa;
     border: 1px solid var(--line);
     border-radius: 22px;
-    box-shadow: 0 16px 60px #000b;
+    box-shadow: 0 16px 60px #0002;
     max-height: calc(95dvh - var(--header));
     overflow-y: auto;
     font-size: 19px;
@@ -715,13 +730,7 @@ h2 {
     bottom: 4%;
     translate: -50% 0;
   }
-  .horizon {
-    height: 61%;
-    width: 164%;
-    left: -51%;
-    bottom: -3%;
-    mask-image: linear-gradient(transparent, #000 34%);
-  }
+
   .console {
     bottom: 18px;
     font-size: 10px;
@@ -820,4 +829,49 @@ h2 {
   .header .identity {
     width: 96px;
   }
+}
+
+.replay {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  padding: 10px 17px;
+  border-radius: 30px;
+  background: #101010b3;
+  border: 1px solid #ffffff36;
+  font-size: 14px;
+}
+.replay .play {
+  width: 13px;
+}
+.replay:hover {
+  background: #252525;
+}
+
+@media (min-width: 931px) {
+  .header nav {
+    gap: clamp(19px, 2.3vw, 48px);
+  }
+  .header nav > a[href='#duvidas'] {
+    display: none;
+  }
+  .header nav .partner-link {
+    color: #5c5c62;
+  }
+}
+@media (min-width: 931px) and (max-width: 1180px) {
+  .header nav > a[href='#como-funciona'] {
+    display: none;
+  }
+  .header nav {
+    gap: clamp(15px, 1.9vw, 22px);
+  }
+}
+.header nav :is(summary, a):hover,
+.dropdown[open] summary,
+.switches button:hover,
+.switches button[aria-pressed='true'] {
+  color: #bc380d;
 }

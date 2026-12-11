@@ -19,17 +19,17 @@ npm run dev
 
 | Endereço | Público | O visitante experimenta |
 | --- | --- | --- |
-| `/` | Página principal | A história da compra depois do expediente, o filme e a busca por ramo |
-| `/restaurantes/` | Restaurantes | Montar um combo |
-| `/bares/` | Bares e eventos | Reservar uma mesa |
-| `/lojas/` | Lojas | Escolher a cor de uma bolsa |
-| `/beleza/` | Beleza e estética | Pedir um horário no salão |
-| `/clinicas/` | Clínicas | Escolher o período de uma consulta |
-| `/academias/` | Academias | Experimentar uma aula de funcional |
-| `/escolas/` | Escolas e cursos | Encontrar uma turma de inglês |
-| `/pet-shops/` | Pet shops | Solicitar banho por porte |
-| `/imobiliarias/` | Imobiliárias | Marcar uma visita |
-| `/servicos/` | Profissionais e prestadores de serviços | Pedir um orçamento de fotografia |
+| `/` | Página principal | Comparar conversas, escolher a bolsa e simular pedidos dos dez ramos |
+| `/restaurantes/` | Restaurantes | Pedir por voz ou texto, combinar pratos e ver uma pizza em 3D |
+| `/bares/` | Bares e eventos | Escolher a programação e pedir uma mesa |
+| `/lojas/` | Lojas | Abrir a bolsa e conferir os detalhes antes de escolher a cor |
+| `/beleza/` | Beleza e estética | Comparar os horários de saída antes da festa |
+| `/clinicas/` | Clínicas | Conhecer equipe, planos e acessibilidade e pedir uma consulta |
+| `/academias/` | Academias | Comparar turmas e pedir uma aula experimental |
+| `/escolas/` | Escolas e cursos | Testar uma pergunta em inglês e encontrar uma turma |
+| `/pet-shops/` | Pet shops | Conhecer os cuidados do dia e solicitar banho por porte |
+| `/imobiliarias/` | Imobiliárias | Ver a casa por ambiente e marcar uma visita |
+| `/servicos/` | Profissionais e prestadores de serviços | Comparar os valores de uma sessão individual e de equipe |
 
 As marcas, preços e mensagens dos exemplos são ilustrativos. As demonstrações locais simulam o que o negócio receberia. O portfólio exibe gravações dos projetos da Codem.
 
@@ -38,6 +38,28 @@ Para usar uma rota em campanha, acrescente os parâmetros de mídia depois da ba
 ## Experiência no celular
 
 Até 740 px, a barra inferior abre as abas Início, Projetos e Soluções. Projetos exibe as gravações verticais com navegação por gesto. Soluções oferece busca e uma grade de segmentos. Cada campanha tem chamada curta e demonstração por toque. O pedido de prévia abre em um painel que pode ser fechado pela alça. A indicação de movimento reduzido do sistema desativa as animações e a reprodução automática.
+
+## Oferta da Codem
+
+A prévia é gratuita em até 24 horas nos dois formatos. Em `#planos`, a compra do site completo começa em R$ 800 e o cliente se torna proprietário. Na assinatura de R$ 89 por mês, o site fica disponível enquanto a assinatura estiver ativa, sem taxa de criação. Cada opção leva ao pedido de prévia com o formato escolhido. A ação geral de prévia funciona sem compromisso com um formato.
+
+O menu Seja parceiro abre um painel próprio. A área de atuação é opcional. A mensagem de parceria segue para o WhatsApp pelo mesmo número comercial e não inclui os dados da prévia. Não há cobrança, envio de mensagens ou cadastro automático de parceiros.
+
+## Roteiro de revisão
+
+- Abra `/` em uma sessão nova. A animação do coelho dura 4,34 segundos. Use Escape, role ou toque em Pular abertura para ir diretamente ao site. O botão Rever abertura no rodapé repete a cena. Links com fragmento e páginas de anúncio pulam a abertura.
+- Em `/#a-noite`, leia as duas mensagens. Em `/#vitrine`, mude a cor da bolsa e toque em Ver mensagem. Em `/#pedido`, troque o segmento e confira a mensagem de exemplo. A simulação não abre o WhatsApp.
+- Nas nove campanhas com álbum, abra `#por-dentro`. Use as opções, arraste a imagem ou avance com as setas. O botão de prévia abre o contato comercial da Codem.
+- Em `/restaurantes/#cardapio`, digite ou diga “quero algo leve”. Escolha acompanhamentos e confira o total em Ver pedido. A busca por texto funciona sem microfone.
+- Em `/restaurantes/?demo=pizza`, gire e amplie o modelo. No computador, o QR Code aponta para essa mesma rota na origem atual. O modelo e o visualizador só são baixados ao abrir a experiência. Há uma foto alternativa em navegadores sem WebGL 2.
+
+### Voz, recomendações e realidade aumentada
+
+O assistente Brasa usa um classificador local de vizinhos mais próximos (k-NN) com frases em português, vetores TF-IDF de palavras e trigramas. As opções e justificativas vêm do catálogo. Não há API de IA generativa. Alergias e restrições incertas exigem confirmação com a equipe. O assistente é uma demonstração comercial.
+
+O navegador pede permissão para usar o microfone somente quando a pessoa aciona a busca por voz. O reconhecimento de fala depende do navegador, que pode enviar o áudio ao seu provedor de transcrição. O site da Codem não armazena a gravação.
+
+A projeção da pizza de 30 cm depende de HTTPS, câmera e suporte a WebXR, Scene Viewer ou Quick Look. Para testar em outro dispositivo, a página e o GLB devem estar acessíveis nele. O Scene Viewer pode não conseguir carregar o arquivo em uma prévia protegida por login. Confira a escala em uma superfície bem iluminada com um aparelho compatível antes de veicular a campanha.
 
 ## Publicação
 
@@ -50,13 +72,19 @@ Para gerar um sitemap e endereços absolutos de compartilhamento, informe a orig
 | Mudança | Arquivo |
 | --- | --- |
 | Telefone do WhatsApp, logotipo e ícones | `src/brand.js` |
+| Planos, parcerias e mensagens de preço | `src/offers.js`, `src/offers-ui.js`, `src/offers.css`, `src/brief.js` e `src/sections.js` |
 | Mensagem e etapas da prévia | `src/brief.js` e `src/brief.css` |
 | Texto, cor, simulação e FAQ de cada segmento | `src/campaigns.js` |
 | Estrutura das campanhas e do celular interativo | `src/landing.js` e `src/landing.css` |
 | Termos e sinônimos da busca | `src/search.js` |
 | Navegação, abertura, rodapé e metadados | `src/render.js` |
 | Projetos, filme, como funciona e dúvidas | `src/sections.js` e `src/sections.css` |
-| Movimento, estrelas e modo código | `src/space.js` |
+| Abertura, coelho e montagem da marca | `src/prelude.js`, `src/prelude.css` e `src/rabbit.js` |
+| Estrelas, órbita e parallax | `src/space.js`, `src/orbit.js`, `src/depth.js` e `src/launch-motion.js` |
+| História, loja e simulação na página principal | `src/journey.js`, `src/journey-ui.js` e `src/journey.css` |
+| Álbum de cada segmento | `src/showcase.js`, `src/showcase-ui.js` e `src/showcase.css` |
+| Cardápio e assistente | `src/menu.js`, `src/menu-ui.js`, `src/menu.css`, `src/dishes.js` e `src/recommend.js` |
+| Visualização 3D | `src/pizza.js`, `src/pizza.css` e `public/models/margherita.glb` |
 | Abas, gestos e layout por dispositivo | `src/mobile.js`, `src/mobile.css` e `src/main.js` |
 | Tipografia e estilos gerais | `src/style.css` |
 | Artes, capas, gravações e áudio | `public/art/` e `public/media/` |

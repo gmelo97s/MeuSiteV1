@@ -4,9 +4,9 @@ html:has(dialog.brief[open]) {
 
 dialog.brief {
   --ember: #ff5729;
-  --dim: #b8b6b4;
-  --edge: #373636;
-  color-scheme: dark;
+  --dim: #57575d;
+  --edge: #d5d5d8;
+  color-scheme: light;
   inset: 0;
   margin: auto;
   padding: 0;
@@ -14,18 +14,19 @@ dialog.brief {
   max-width: none;
   max-height: 94vh;
   max-height: 94dvh;
-  border: 1px solid var(--edge);
+  border: 1px solid #fff;
   border-radius: 24px;
   overflow: auto;
   overscroll-behavior: contain;
-  background: #121212;
-  color: #faf9f6;
+  background: #fff;
+  color: #0a0a0a;
   text-align: left;
   font: inherit;
-  box-shadow: 0 30px 120px #0009;
+  box-shadow: 0 30px 110px #14151a35;
 }
 .brief::backdrop {
-  background: #050505bd;
+  background: #10111552;
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
 .brief [hidden] {
@@ -40,7 +41,7 @@ dialog.brief {
   text-decoration: none;
 }
 .brief :is(button, a):focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid #161616;
   outline-offset: 3px;
 }
 .brief svg {
@@ -67,8 +68,8 @@ dialog.brief {
   display: flex;
   align-items: end;
   justify-content: center;
-  background: #060606;
-  border-right: 1px solid #ffffff12;
+  background: radial-gradient(ellipse at 60% 67%, #ebecef, #f7f7f9 50%, #fff 90%);
+  border-right: 1px solid #00000009;
 }
 .brief-space {
   width: 91%;
@@ -78,53 +79,56 @@ dialog.brief {
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
   z-index: -1;
-  background: radial-gradient(closest-side, #e447104d 71%, #f34c1212 85%, transparent);
+  background: radial-gradient(ellipse 32% 6% at 50% 89%, #171b271c, transparent);
 }
 .brief-stars {
   position: absolute;
   inset: -80%;
-  opacity: 0.65;
+  opacity: 0.34;
   background:
-    radial-gradient(0.7px 0.7px at 10% 13%, #fffd, transparent) 0 0 / 89px 103px,
-    radial-gradient(0.9px 0.9px at 66% 25%, #fffd, transparent) 0 0 / 173px 157px,
-    radial-gradient(0.7px 0.7px at 79% 83%, #fffb, transparent) 0 0 / 57px 79px,
-    radial-gradient(1px 1px at 41% 33%, #fffa, transparent) 0 0 / 127px 109px;
+    radial-gradient(0.7px 0.7px at 10% 13%, #000d, transparent) 0 0 / 89px 103px,
+    radial-gradient(0.9px 0.9px at 66% 25%, #000d, transparent) 0 0 / 173px 157px,
+    radial-gradient(0.7px 0.7px at 79% 83%, #000b, transparent) 0 0 / 57px 79px,
+    radial-gradient(1px 1px at 41% 33%, #000a, transparent) 0 0 / 127px 109px;
 }
 .brief-planet {
   position: absolute;
   inset: 15%;
   border-radius: 50%;
-  background: conic-gradient(
-    from 32deg,
-    #671904,
-    #ff5b1a 13%,
-    #fff6c5 24%,
-    #ff5111 34%,
-    #7b2106 51%,
-    #5b210e 78%,
-    #671904
+  background: radial-gradient(
+    circle at 32% 25%,
+    #fff 2%,
+    #fbfbfc 18%,
+    #e4e4e7 39%,
+    #b0b2b9 60%,
+    #545760 74%,
+    #92949b 80%
   );
-  transform: rotate(calc(60deg * var(--stage)));
+  box-shadow:
+    inset 2px 3px 5px #fff,
+    inset -2px -3px 5px #fff9,
+    4px 17px 36px -14px #363c4d4d;
+  transform: rotate(calc(12deg * var(--stage)));
 }
 .brief-planet::before {
   content: '';
   position: absolute;
-  inset: 0.8%;
+  inset: 0;
   border-radius: inherit;
-  background: radial-gradient(circle at 40% 44%, #060606 52%, #130704 61%, #591904 68%, #ffad54 72%);
-  box-shadow:
-    0 0 25px 2px #ff532327,
-    6px 6px 38px 3px #ff6a1642,
-    5px 3px 130px 27px #ff340d26;
+  background: radial-gradient(ellipse 30% 13% at 53% 97%, #ffc2a8a1, transparent);
 }
 .brief-planet::after {
   position: absolute;
-  inset: 55% -37% -27% 19%;
+  inset: 33% -19%;
   content: '';
-  background:
-    radial-gradient(ellipse 30% 1.8%, #ffedb3, #ff861938 60%, transparent),
-    radial-gradient(closest-side, #fff4bc 0%, #ff6916cc 5%, #fe500980 16%, #f4360421 50%, transparent);
-  mix-blend-mode: screen;
+  border: 1px solid #0c0d11a6;
+  border-bottom-color: #0a0a0a;
+  border-radius: 50%;
+  transform: rotate(-24deg);
+  /* The rear arc disappears at the sphere's edge. */
+  mask-image:
+    linear-gradient(0deg, #000 50%, transparent 50%),
+    radial-gradient(36.23% 147.06%, transparent 98.5%, #000 100%);
 }
 .brief-orbit {
   position: absolute;
@@ -184,10 +188,11 @@ dialog.brief {
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  border: 1px solid var(--edge);
+  color: #fff;
+  background: #0a0a0a;
 }
 .brief .brief-icon:hover {
-  background: #ffffff14;
+  background: #333;
 }
 .brief-back svg {
   transform: rotate(180deg);
@@ -222,6 +227,18 @@ dialog.brief {
   color: var(--dim);
   font-weight: 400;
 }
+.brief-panel .brief-plan {
+  font-size: 14px;
+  text-wrap: pretty;
+}
+.brief-plan strong {
+  color: #121212;
+  font-weight: 570;
+}
+.brief-plan strong::after {
+  content: ' · ';
+  color: var(--ember);
+}
 .brief-panel :is(input, select) {
   display: block;
   width: 100%;
@@ -230,18 +247,19 @@ dialog.brief {
   padding: 0 15px;
   border-radius: 12px;
   border: 1px solid var(--edge);
-  background: #191919;
-  color: #fff;
+  background: #f7f7f8;
+  color: #0a0a0a;
   font-size: 16px;
   outline: none;
 }
 .brief-panel input::placeholder,
 .brief-panel select:invalid {
-  color: #a5a3a1;
+  color: #68686d;
 }
 .brief-panel :is(input, select):focus {
-  border-color: var(--ember);
-  outline: 2px solid #ff572932;
+  background: #fff;
+  border-color: #111;
+  outline: 2px solid #0001;
 }
 .brief-select {
   position: relative;
@@ -261,7 +279,7 @@ dialog.brief {
 .brief-panel .brief-error {
   font-size: 14px;
   margin-top: 5px;
-  color: #ff9477;
+  color: #a02a0a;
 }
 .brief-error:empty {
   margin-top: 0;
@@ -285,15 +303,15 @@ dialog.brief {
   padding: 14px 18px;
   min-height: 56px;
   border-radius: 999px;
-  background: var(--ember);
-  color: #100c09;
+  background: #090909;
+  color: #fff;
   width: 100%;
   font-size: 16px;
   font-weight: 630;
   letter-spacing: -0.025em;
 }
 .brief .brief-cta:hover {
-  background: #ff7144;
+  background: #292929;
 }
 .brief-actions p {
   margin-top: 12px;
@@ -306,7 +324,7 @@ dialog.brief {
   color: var(--dim);
 }
 .brief .brief-skip:hover {
-  color: #fff;
+  color: #111;
 }
 
 .brief-grip {
@@ -403,25 +421,22 @@ dialog.brief {
 @media (max-width: 740px) {
   dialog.brief {
     --inset: clamp(19px, 6vw, 32px);
-    --dim: #c0bfbe;
     inset: auto 0 var(--brief-bottom, 0px);
     width: min(100%, 560px);
     max-height: calc(var(--brief-height, 100dvh) - max(8px, env(safe-area-inset-top)));
     margin: 0 auto;
     border: 0;
     border-radius: 34px 34px 0 0;
-    background:
-      radial-gradient(ellipse 90% 50% at 100% -5%, #ff551525, transparent),
-      linear-gradient(158deg, #242424f5, #131313f7 52%, #101010fa);
+    background: linear-gradient(158deg, #fffffff2, #fff 55%);
     box-shadow:
-      inset 0 1px 0 #ffffff38,
-      0 -15px 80px #0008;
+      inset 0 1px 0 #fff,
+      0 -15px 80px #14151a26;
     -webkit-backdrop-filter: saturate(165%) blur(32px);
     backdrop-filter: saturate(165%) blur(32px);
     scrollbar-width: none;
   }
   .brief::backdrop {
-    background: #0008;
+    background: #10111552;
     -webkit-backdrop-filter: blur(5px);
     backdrop-filter: blur(5px);
   }
@@ -448,10 +463,10 @@ dialog.brief {
     width: 38px;
     height: 5px;
     border-radius: 5px;
-    background: #ffffff55;
+    background: #0003;
   }
   .brief-grip:active::before {
-    background: #ffffffaa;
+    background: #0007;
   }
   .brief-bar {
     grid-row: 2;
@@ -495,11 +510,7 @@ dialog.brief {
   .brief .brief-icon {
     width: 44px;
     height: 44px;
-    background: linear-gradient(148deg, #ffffff16, #ffffff08);
-    border: 1px solid #ffffff15;
-    box-shadow:
-      inset 0 1px 0 #ffffff14,
-      0 3px 9px #0002;
+    box-shadow: 0 3px 9px #0001;
   }
   .brief-bar::after {
     content: '';
@@ -510,7 +521,7 @@ dialog.brief {
     border-radius: 8px;
     background:
       linear-gradient(90deg, #ff4520, #ff9760) no-repeat left / calc((var(--stage) + 1) * 100% / 3) 100%,
-      #ffffff14;
+      #0001;
     mask: linear-gradient(to right, #000 calc(100% - 5px), transparent 0) left / calc((100% + 5px) / 3) 100%;
   }
   .brief-art {
@@ -519,10 +530,10 @@ dialog.brief {
     height: clamp(84px, 13dvh, 112px);
     justify-content: start;
     align-items: center;
-    border: 1px solid #ffffff18;
+    border: 1px solid #0000000a;
     border-radius: 20px;
     margin-top: 20px;
-    background: radial-gradient(ellipse 80% 160% at 90% 0%, #34170c, #080807 85%);
+    background: radial-gradient(ellipse 84% 170% at 76% 87%, #e1e2e6, #f6f6f8 75%);
   }
   .brief-space {
     width: 126px;
@@ -550,42 +561,27 @@ dialog.brief {
   }
   .brief-panel label {
     margin: 15px 0 7px 2px;
-    color: #e4e2e1;
+    color: #171717;
     font-size: 14px;
   }
   .brief-panel :is(input, select) {
-    background: #ffffff0e;
-    color: white;
-    caret-color: #ff895d;
-    border: 1px solid #ffffff13;
-    box-shadow: inset 0 1px 2px #0001;
+    caret-color: #b62e00;
     border-radius: 15px;
     padding-inline-start: 16px;
     font-size: 17px;
   }
-  .brief-panel select option {
-    background: #191919;
-  }
-  .brief-panel :is(input, select):focus {
-    background: #ffffff13;
-    border-color: #ff8459;
-  }
   .brief-panel .brief-message {
     padding: 16px 18px;
     margin: 12px 0 16px;
-    background: #ffffff0d;
-    border: 1px solid #ffffff13;
+    background: #f4f4f5;
+    border: 1px solid #0000000a;
     border-radius: 19px 19px 4px;
   }
   .brief-actions {
     padding-top: 26px;
   }
   .brief .brief-cta {
-    background: linear-gradient(175deg, #ff7547, #ff592d 62%, #ff501f);
-    box-shadow:
-      inset 0 1px 1px #fffa,
-      inset 0 -2px 3px #af22042d,
-      0 6px 28px #fe3c0a20;
+    box-shadow: 0 6px 20px #0002;
     gap: 10px;
     font-size: 17px;
   }
