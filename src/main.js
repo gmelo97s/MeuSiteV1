@@ -1,357 +1,197 @@
 import { initOffers } from './offers-ui.js'
-import { initShowcase } from './showcase-ui.js'
-import { initPrelude } from './prelude.js'
-import { initLaunch } from './launch-motion.js'
-import { mobileNavigation, compact } from './mobile.js'
 import { findSegment } from './search.js'
 import { initBrief } from './brief.js'
 import { phone } from './brand.js'
-import { initJourney } from './journey-ui.js'
-import { initSpace } from './space.js'
 
 const $ = (selector, parent = document) => parent.querySelector(selector)
 const $$ = (selector, parent = document) => [...parent.querySelectorAll(selector)]
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
+const wide = window.matchMedia('(min-width: 981px)')
 const { campaign: slug, label } = $('main').dataset
+const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value))
+
 const openBrief = initBrief({ phone, campaign: slug ? { slug, label } : null })
 $$('[data-brief]').forEach((button) => button.addEventListener('click', openBrief))
 
-function navigation() {
+// Topo: fundo ao rolar, some ao descer e volta ao subir.
+function header() {
+  const top = $('.top')
   const menu = $('#menu')
   const nav = $('#nav')
-  const dropdown = $('.dropdown')
-  function toggle(active) {
-    menu.setAttribute('aria-expanded', String(active))
-    menu.setAttribute('aria-label', active ? 'Fechar menu' : 'Abrir menu')
-    nav.classList.toggle('visible', active)
-    dropdown.open = false
+  const drop = $('.drop')
+  const dock = $('.dock')
+  let last = scrollY
+  function toggle(open) {
+    menu.setAttribute('aria-expanded', String(open))
+    menu.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu')
+    nav.classList.toggle('visible', open)
+    document.documentElement.style.overflow = open ? 'hidden' : ''
+    if (!open) drop.open = false
   }
-  menu.addEventListener('click', () => {
-    toggle(!nav.classList.contains('visible'))
-    if (nav.classList.contains('visible')) $('a', nav).focus({ preventScroll: true })
-  })
-  $('header').addEventListener('focusout', (e) => {
-    if (e.relatedTarget && !$('header').contains(e.relatedTarget)) toggle(false)
+  menu.addEventListener('click', () => toggle(!nav.classList.contains('visible')))
+  nav.addEventListener('click', (e) => {
+    if (e.target.closest('a')) toggle(false)
   })
   document.addEventListener('click', (e) => {
-    if (!e.target.closest('header') || e.target.closest('header a')) toggle(false)
-    else if (!dropdown.contains(e.target)) dropdown.open = false
+    if (!drop.contains(e.target)) drop.open = false
   })
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return
-    if (dropdown.open) {
-      dropdown.open = false
-      $('summary', dropdown).focus()
-    } else if (nav.classList.contains('visible')) {
+    if (nav.classList.contains('visible')) {
       toggle(false)
       menu.focus()
-    }
+    } else drop.open = false
   })
+  wide.addEventListener('change', () => toggle(false))
+  function onScroll() {
+    const y = scrollY
+    top.classList.toggle('scrolled', y > 20)
+    top.classList.toggle('hide', y > last && y > 400 && !nav.classList.contains('visible') && !drop.open)
+    dock.classList.toggle('show', y > innerHeight * 0.7)
+    last = y
+  }
+  addEventListener('scroll', onScroll, { passive: true })
+  onScroll()
 }
 
-function media() {
-  const audio = $('audio')
-  const sound = $('[data-sound]')
-  const film = $('.film')
-  const video = $('video', film)
-  let enabled = false
-
-  function displaySound(on) {
-    enabled = on
-    sound.setAttribute('aria-label', on ? 'Som on' : 'Som off')
-    sound.setAttribute('aria-pressed', String(on))
-    $('b span', sound).textContent = on ? 'on' : 'off'
-  }
-  function syncAudio() {
-    if (!audio) return
-    if (!enabled || film.open || document.hidden) audio.pause()
-    else
-      audio.play().catch(() => {
-        if (!film.open && !document.hidden) displaySound(false)
-      })
-  }
-  if (audio) {
-    audio.volume = 0.4
-    sound.addEventListener('click', () => {
-      displaySound(!enabled)
-      syncAudio()
-    })
-    document.addEventListener('visibilitychange', syncAudio)
-  }
-  $$('[data-film]').forEach((trigger) =>
-    trigger.addEventListener('click', () => {
-      film.showModal()
-      syncAudio()
-      video.play().catch(() => {}) // Safari can require a tap on native controls.
-    }),
-  )
-  $('.close-film').addEventListener('click', () => film.close())
-  film.addEventListener('click', (e) => {
-    if (e.target === film) film.close()
-  })
-  film.addEventListener('close', () => {
-    video.pause()
-    video.currentTime = 0
-    $('details', film).open = false
-    syncAudio()
-  })
-}
-
-function gallery() {
-  const screen = $('.screen')
-  const buttons = $$('.project')
-  const panels = $$('.case')
-  let current = $('.case:not([hidden])')
-  const initial = buttons[panels.indexOf(current)]
-  if (!compact.matches && initial !== buttons[0]) {
-    const track = initial.parentElement
-    track.scrollLeft = initial.offsetLeft - buttons[0].offsetLeft
-  }
-  const paused = new Set()
-  const lite = navigator.connection?.saveData || /2g/.test(navigator.connection?.effectiveType)
-  let visible = false
-
-  function playback(panel, play) {
-    const toggle = $('.toggle-video', panel)
-    toggle.setAttribute('aria-label', play ? 'Pausar demonstração' : 'Reproduzir demonstração')
-    toggle.setAttribute('aria-pressed', String(play))
-    $$('video', panel).forEach((video) => {
-      if (!play || (compact.matches && video.closest('.laptop'))) return video.pause()
-      if (!video.src) video.src = '/media/' + video.dataset.file + (lite ? '-s' : '') + '.mp4'
-      video.play().catch((error) => {
-        if (error.name !== 'AbortError' && panel === current) {
-          paused.add(panel)
-          playback(panel, false)
-        }
-      })
-    })
-  }
-  function sync() {
-    playback(
-      current,
-      visible && !paused.has(current) && !document.hidden && !$('dialog[open]') && !lite && !reduced.matches,
-    )
-  }
-  const observer = new IntersectionObserver(
-    ([entry]) => {
-      visible = entry.isIntersecting
-      sync()
-    },
-    { threshold: 0.12 },
-  )
-  observer.observe(screen)
-  document.addEventListener('visibilitychange', sync)
-  reduced.addEventListener('change', sync)
-  $$('dialog').forEach((dialog) => dialog.addEventListener('toggle', sync))
-  function select(index) {
-    const panel = panels[index]
-    if (!panel || panel === current) return
-    playback(current, false)
-    current.hidden = !compact.matches
-    current.inert = compact.matches
-    current = panel
-    panel.hidden = panel.inert = false
-    buttons.forEach((btn, j) => btn.setAttribute('aria-pressed', String(index === j)))
-    const track = buttons[index].parentElement
-    if (!compact.matches && track.scrollWidth > track.clientWidth) {
-      track.scrollBy({
-        left: buttons[index].getBoundingClientRect().left - (innerWidth - buttons[index].offsetWidth) / 2,
-        behavior: reduced.matches ? 'instant' : 'smooth',
-      })
-    }
-    sync()
-  }
-
-  const stride = () => (screen.scrollWidth - screen.clientWidth) / (panels.length - 1)
-  function align() {
-    if (compact.matches && screen.offsetWidth) screen.scrollLeft = panels.indexOf(current) * stride()
-  }
-  function layout() {
-    panels.forEach((panel) => {
-      panel.hidden = !compact.matches && panel !== current
-      panel.inert = compact.matches && panel !== current
-    })
-    align()
-    sync()
-  }
-  compact.addEventListener('change', layout)
-  window.addEventListener('app:tab', align)
-  new ResizeObserver(align).observe(screen)
-  layout()
-  screen.addEventListener(
-    'scroll',
-    () => {
-      if (compact.matches && stride() > 0) select(Math.round(screen.scrollLeft / stride()))
-    },
-    { passive: true },
-  )
-  buttons.forEach((button, i) => {
-    const panel = panels[i]
-    button.addEventListener('click', () => {
-      if (compact.matches) {
-        screen.scrollTo({ left: i * stride(), behavior: reduced.matches ? 'instant' : 'smooth' })
-      } else select(i)
-    })
-    $('.enlarge', panel).addEventListener('click', async () => {
-      if (document.fullscreenElement) return document.exitFullscreen()
-      playback(panel, true)
-      const video = $('.phone video', panel)
-      if (video.webkitEnterFullscreen) {
-        try {
-          video.webkitEnterFullscreen()
-          return
-        } catch {}
-      }
-      const stage = $('.stage', panel)
-      if (stage.requestFullscreen) {
-        try {
-          await stage.requestFullscreen()
-          return
-        } catch {}
-      }
-      stage.classList.toggle('expanded')
-    })
-    const toggle = $('.toggle-video', panel)
-    toggle.addEventListener('click', () => {
-      const playing = toggle.getAttribute('aria-pressed') === 'true'
-      if (playing) paused.add(panel)
-      else paused.delete(panel)
-      playback(panel, !playing)
-    })
-  })
-}
-
-function directory() {
-  const list = $('.collection')
-  const prev = $('[data-prev]'),
-    next = $('[data-next]')
-  const posters = $$('.poster', list)
-  const form = $('.finder')
-  const input = $('input', form)
-  const result = $('.match', form)
-  const other = $('.another', form)
-  const motion = $('.motion-toggle')
-  new IntersectionObserver(([entry]) => list.classList.toggle('moving', entry.isIntersecting)).observe(list)
-  function search() {
-    const query = input.value.trim()
-    const sector = findSegment(query)
-    const poster = posters.find((item) => item.dataset.segment === sector)
-    list.classList.toggle('searching', Boolean(poster))
-    posters.forEach((item) => item.classList.toggle('found', item === poster))
-    result.hidden = !poster
-    other.hidden = !!poster || query.length < 3
-    if (poster && compact.matches) list.prepend(poster)
-    if (!poster && posters.some((item, i) => item !== list.children[i]))
-      posters.forEach((item) => list.append(item))
-    if (!poster) return
-    $('span', result).textContent =
-      'Ver sites para ' + $('.poster-bottom', poster).textContent.trim().toLowerCase()
-    result.href = poster.href
-    if (list.scrollWidth > list.clientWidth) {
-      list.scrollTo({
-        left: poster.offsetLeft - posters[0].offsetLeft,
-        behavior: reduced.matches ? 'instant' : 'smooth',
-      })
-    }
-  }
-  form.addEventListener('submit', (event) => {
-    event.preventDefault()
-    if (!result.hidden) result.click()
-    else if (!other.hidden) other.click()
-  })
-  input.addEventListener('input', search)
-  motion.addEventListener('click', () => {
-    const paused = list.classList.toggle('paused')
-    motion.setAttribute('aria-pressed', String(paused))
-    motion.setAttribute('aria-label', paused ? 'Retomar órbita' : 'Pausar órbita')
-  })
-  search()
-  function update() {
-    prev.disabled = list.scrollLeft <= 1
-    next.disabled = list.scrollLeft >= list.scrollWidth - list.clientWidth - 1
-  }
-  list.addEventListener('scroll', update, { passive: true })
-  new ResizeObserver(update).observe(list)
-  for (const [button, direction] of [
-    [prev, -1],
-    [next, 1],
-  ]) {
-    button.addEventListener('click', () => {
-      const width = list.children[1].offsetLeft - list.children[0].offsetLeft
-      const count = Math.max(1, Math.floor((innerWidth * 0.84) / width))
-      list.scrollBy({ left: width * count * direction, behavior: reduced.matches ? 'instant' : 'smooth' })
-    })
-  }
-}
-
-function demonstration() {
-  const demo = $('.demo')
-  const items = ['.demo-open', '.demo-options', '.demo-result'].map((s) => $(s, demo))
-  const message = $('[data-reply]', demo)
-  function show(index) {
-    demo.classList.toggle('testing', index !== 0)
-    items.forEach((item, i) => (item.hidden = i !== index))
-    $('button', items[index]).focus({ preventScroll: true })
-  }
-  $('.try').addEventListener('click', (event) => {
-    event.preventDefault()
-    show(1)
-    demo.scrollIntoView({ behavior: reduced.matches ? 'instant' : 'smooth', block: 'center' })
-  })
-  $('button', items[0]).addEventListener('click', () => show(1))
-  $$('.pick', demo).forEach((option) =>
-    option.addEventListener('click', () => {
-      show(2)
-      message.textContent = message.dataset.reply.replace('{opcao}', option.textContent.trim())
-    }),
-  )
-  $('.demo-back', demo).addEventListener('click', () => show(0))
-  $('button', items[2]).addEventListener('click', () => show(0))
-}
-
+// Entradas ao rolar.
 function reveals() {
   const observer = new IntersectionObserver(
     (entries) => {
-      for (const { target, isIntersecting } of entries) {
-        if (!isIntersecting) continue
-        observer.unobserve(target)
-        if (!reduced.matches && !(compact.matches && target.querySelector('.app-title')))
-          target.animate(
-            [
-              { opacity: 0, transform: 'translateY(32px)' },
-              { opacity: 1, transform: 'none' },
-            ],
-            { duration: 760, easing: 'cubic-bezier(.16,.75,.25,1)' },
-          )
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        entry.target.classList.add('in')
+        observer.unobserve(entry.target)
       }
     },
-    { rootMargin: '0px 0px 0px 0px' },
+    { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
   )
-  $$('[data-rise]').forEach((el) => observer.observe(el))
+  $$('[data-reveal], [data-rise]').forEach((el) => observer.observe(el))
 }
 
-mobileNavigation(reduced)
-navigation()
-initOffers(reduced)
-media()
-gallery()
-directory()
-reveals()
-if (slug) {
-  if (slug === 'restaurantes') {
-    import('./menu-ui.js').then(({ initMenu }) => initMenu())
-    const trigger = $('[data-pizza]')
-    const launch = async () => {
-      const { openPizza } = await import('./pizza.js')
-      openPizza(trigger)
+// Movimento ligado à rolagem: um único laço para todas as cenas.
+function scenes() {
+  const story = $('.story')
+  const concepts = $('.concepts')
+  const track = concepts && $('.concepts-track', concepts)
+  const viewport = concepts && $('.concepts-viewport', concepts)
+  const photo = $('.page-photo img')
+  const ring = $('.ring-stage')
+  let frame = 0
+  let distance = 0
+
+  function measure() {
+    if (!concepts) return
+    const pin = wide.matches && !reduced.matches
+    concepts.classList.toggle('pinned', pin)
+    track.style.transform = ''
+    distance = pin ? Math.max(0, track.scrollWidth - viewport.clientWidth) : 0
+    concepts.style.height = pin ? `calc(100svh + ${distance}px)` : ''
+    paint()
+  }
+  function progress(el) {
+    const { top, height } = el.getBoundingClientRect()
+    return clamp(-top / Math.max(1, height - innerHeight))
+  }
+  function paint() {
+    frame = 0
+    if (story) {
+      const p = progress(story)
+      story.style.setProperty('--p', p.toFixed(3))
+      story.dataset.stage = p < 0.3 ? 0 : p < 0.64 ? 1 : 2
     }
-    trigger.addEventListener('click', launch)
-    if (new URLSearchParams(location.search).get('demo') === 'pizza') launch()
-  } else initShowcase(reduced)
-  initLaunch(reduced)
-  demonstration()
-} else {
-  initJourney(reduced)
-  const onReveal = initSpace(reduced)
-  initPrelude({ reduced, onReveal })
+    if (concepts) {
+      if (distance) {
+        const p = progress(concepts)
+        track.style.transform = `translate3d(${(-p * distance).toFixed(1)}px,0,0)`
+        concepts.style.setProperty('--p', Math.max(0.1, p).toFixed(3))
+      } else {
+        const max = track.scrollWidth - track.clientWidth
+        concepts.style.setProperty('--p', max > 0 ? Math.max(0.1, track.scrollLeft / max).toFixed(3) : 1)
+      }
+    }
+    if (photo && !reduced.matches) photo.style.setProperty('--shift', Math.min(scrollY, 900) * 0.12)
+  }
+  const schedule = () => frame || (frame = requestAnimationFrame(paint))
+  addEventListener('scroll', schedule, { passive: true })
+  addEventListener('resize', measure)
+  reduced.addEventListener('change', measure)
+  wide.addEventListener('change', measure)
+  track?.addEventListener('scroll', schedule, { passive: true })
+  measure()
+  paint()
+
+  if (story) {
+    new IntersectionObserver(([entry]) => story.classList.toggle('in-view', entry.isIntersecting), {
+      threshold: 0.2,
+    }).observe(story)
+  }
+  // O anel de telas acompanha o ponteiro.
+  if (ring && matchMedia('(pointer: fine)').matches) {
+    let tx = 0,
+      ty = 0,
+      gx = 0,
+      gy = 0,
+      raf = 0
+    const ease = () => {
+      tx += (gx - tx) * 0.08
+      ty += (gy - ty) * 0.08
+      ring.style.setProperty('--tx', tx.toFixed(2) + 'deg')
+      ring.style.setProperty('--ty', ty.toFixed(2) + 'deg')
+      raf = Math.abs(gx - tx) + Math.abs(gy - ty) > 0.05 ? requestAnimationFrame(ease) : 0
+    }
+    addEventListener(
+      'pointermove',
+      (e) => {
+        if (reduced.matches) return
+        gx = (e.clientX / innerWidth - 0.5) * 30
+        gy = (e.clientY / innerHeight - 0.5) * -10
+        if (!raf) raf = requestAnimationFrame(ease)
+      },
+      { passive: true },
+    )
+  }
 }
+
+// Demonstração: a mensagem muda conforme a opção escolhida.
+function demo() {
+  const ping = $('.demo-ping')
+  if (!ping) return
+  const text = $('p', ping)
+  $$('.demo-options input').forEach((input) =>
+    input.addEventListener('change', () => {
+      text.textContent = ping.dataset.template.replace('{opcao}', input.value.toLowerCase())
+      ping.classList.remove('pop')
+      void ping.offsetWidth
+      ping.classList.add('pop')
+    }),
+  )
+}
+
+// Busca de segmento: destaca o card e leva até a página.
+function finder() {
+  const form = $('.finder')
+  const input = $('input', form)
+  const go = $('.finder-go', form)
+  const grid = $('.segment-grid')
+  const cards = $$('.segment', grid)
+  function search() {
+    const match = cards.find((card) => card.dataset.slug === findSegment(input.value))
+    grid.classList.toggle('searching', Boolean(match))
+    cards.forEach((card) => card.classList.toggle('match', card === match))
+    go.hidden = !match
+    if (match) go.href = match.getAttribute('href')
+  }
+  input.addEventListener('input', search)
+  form.addEventListener('submit', (e) => {
+    e.preventDefault()
+    if (!go.hidden) location.href = go.href
+  })
+}
+
+header()
+reveals()
+scenes()
+demo()
+finder()
+initOffers(reduced)
