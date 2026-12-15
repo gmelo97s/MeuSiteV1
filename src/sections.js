@@ -162,8 +162,8 @@ const process = [
     'Em até 24 horas você recebe uma prévia grátis no WhatsApp. Abra no celular, teste e diga o que gostaria de mudar.',
   ],
   [
-    'Escolha como contratar.',
-    'Gostou da prévia? Você pode comprar o site ou assinar por mês. A gente combina os detalhes com você e coloca o site no ar.',
+    'Escolha seu plano.',
+    'Gostou da prévia? Assine a partir de R$ 90 por mês, sem entrada, ou compre o site a partir de R$ 800. A gente coloca o site no ar.',
   ],
 ]
 
@@ -211,7 +211,15 @@ export function steps() {
 const questions = [
   [
     'Quanto custa um site da Codem?',
-    'A compra do site completo começa em R$ 800. A assinatura custa R$ 89 por mês, sem taxa de criação. Nos dois formatos, a prévia é grátis e chega em até 24 horas.',
+    'A assinatura começa em R$ 90 por mês, sem entrada e sem taxa de criação. São três planos: Essencial, de R$ 90, Profissional, de R$ 190, e Completo, de R$ 490. Se preferir ser dono do site, a compra começa em R$ 800. Em todos os casos, a prévia é grátis e chega em até 24 horas.',
+  ],
+  [
+    'Qual plano é para mim?',
+    'Se você quer ser encontrado no Google e chamado no WhatsApp, o Essencial resolve. Se quer mostrar preços e receber pedidos, reservas ou orçamentos já prontos, vá de Profissional. O Completo é para quem precisa de um sistema próprio, como reservas com painel. Na dúvida, peça a prévia e a gente indica o plano certo.',
+  ],
+  [
+    'Posso mudar de plano depois?',
+    'Pode. Comece no Essencial e suba de plano quando o negócio pedir. A mudança vale a partir da mensalidade seguinte.',
   ],
   [
     'O que eu recebo em 24 horas?',
@@ -223,7 +231,7 @@ const questions = [
   ],
   [
     'O site fica comigo?',
-    'Na compra, sim. Você paga pelo projeto e se torna dono do site. Na assinatura, o site fica disponível para você enquanto a assinatura estiver ativa.',
+    'Na compra, sim. Você paga uma vez e se torna dono do site. Na assinatura, você não paga pela criação: o site fica no ar, com domínio, hospedagem e ajustes, enquanto a assinatura estiver ativa.',
   ],
   [
     'Quem cuida do domínio e da hospedagem?',

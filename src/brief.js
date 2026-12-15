@@ -1,4 +1,5 @@
 import './brief.css'
+import { planTerms } from './offers.js'
 
 const sectors = [
   'Restaurantes',
@@ -14,24 +15,7 @@ const sectors = [
   'Outro',
 ]
 
-const plans = new Map([
-  [
-    'compra',
-    {
-      label: 'Compra',
-      terms: 'A partir de R$ 800. O site é seu.',
-      interest: 'compra do site a partir de R$ 800',
-    },
-  ],
-  [
-    'assinatura',
-    {
-      label: 'Assinatura',
-      terms: 'R$ 89 por mês, sem taxa de criação.',
-      interest: 'assinatura de R$ 89 por mês, sem taxa de criação',
-    },
-  ],
-])
+const plans = planTerms
 
 const arrow = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>'
 

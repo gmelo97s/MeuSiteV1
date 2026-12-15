@@ -157,7 +157,7 @@ test('o cardápio oferece busca por voz e texto, pedido de exemplo e pizza 3D so
   assert.ok(gltf.images.every((image) => !image.uri))
 })
 
-test('a compra, a assinatura e a parceria ficam disponíveis nas onze rotas', () => {
+test('os três planos, a compra e a parceria ficam disponíveis nas onze rotas', () => {
   for (const slug of ['', ...campaigns.map((c) => c.slug)]) {
     const page = html(slug)
     for (const marker of [
@@ -166,9 +166,14 @@ test('a compra, a assinatura e a parceria ficam disponíveis nas onze rotas', ()
       'class="partner-link"',
       'id="parceiros"',
       'data-plan="compra"',
-      'data-plan="assinatura"',
-      'R$ 800',
-      'R$ 89 por mês',
+      'data-plan="essencial"',
+      'data-plan="profissional"',
+      'data-plan="completo"',
+      'data-tab="planos"',
+      'R$</small> 90</strong> por mês',
+      'R$</small> 190</strong> por mês',
+      'R$</small> 490</strong> por mês',
+      'R$</small> 800</strong>',
       'prévia grátis em até 24 horas',
       'sem taxa de criação',
     ]) {
@@ -179,6 +184,7 @@ test('a compra, a assinatura e a parceria ficam disponíveis nas onze rotas', ()
       /Sem mensalidade da Codem|Codem não cobra mensalidade|mensalidade de manutenção/i,
     )
     assert.ok(!page.includes('horizonte.webp'))
+    assert.ok(!page.includes('R$ 89'))
   }
   assert.ok(home.includes('/art/astronauta-luz.webp'))
 })

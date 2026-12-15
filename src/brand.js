@@ -22,6 +22,7 @@ const paths = {
   planet: 'M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0 M4.4 12C-6 20 8 17 14 14S26 5.5 18 7.5',
   expand: 'M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5',
   check: 'm3 12 6 6 12-12',
+  tag: 'M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z M7.5 7.5h.01',
 }
 export const icon = (name) =>
   `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[name]}"/></svg>`

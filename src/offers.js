@@ -28,19 +28,93 @@ export function partnerPanel() {
   </dialog>`
 }
 
-function offer(title, term, amount, unit, subtitle, copy, asset, plan) {
-  const text = 'Oi, Codem! Quero uma prévia grátis e tenho interesse na ' + plan + ' do site.'
-  return `<article class="offer offer-${plan}">
-    <div class="offer-object" aria-hidden="true"><img src="/art/${asset}.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></div>
-    <h3>${title}</h3>
-    <p class="offer-value"><span>${term}</span><strong><small>R$</small> ${amount}</strong> ${unit}</p>
-    <div class="offer-summary">
-      <strong>${subtitle}</strong>
-      <p>${copy}</p>
-    </div>
-    <a href="${contact(text)}" data-brief data-plan="${plan}" class="action">
-      <span>Quero <b>${plan === 'compra' ? 'comprar' : 'assinar'}</b></span> ${icon('up')}
+// Os três níveis da assinatura e a compra. Mude preços e itens só aqui:
+// os cartões, o pedido de prévia e as dúvidas leem desta lista.
+export const plans = [
+  {
+    id: 'essencial',
+    name: 'Essencial',
+    price: '90',
+    fit: 'Para sair do PDF e do direct.',
+    intro: 'Seu negócio com endereço próprio na internet:',
+    items: [
+      'Site de uma página com a cara da sua marca',
+      'Endereço .com.br, hospedagem e cadeado de segurança',
+      'Botão do WhatsApp, mapa, horários e redes',
+      'Preparado para aparecer no Google',
+      '1 ajuste por mês em texto, foto ou preço',
+    ],
+  },
+  {
+    id: 'profissional',
+    name: 'Profissional',
+    price: '190',
+    fit: 'Para vender pelo site.',
+    intro: 'Tudo do Essencial, e mais:',
+    badge: 'Recomendado',
+    items: [
+      'Até 5 páginas, ou cardápio e catálogo com preços',
+      'Pedido, reserva ou orçamento que chega pronto no WhatsApp',
+      'Pronto para anunciar no Instagram e no Google',
+      'Até 4 ajustes por mês',
+      'Resumo mensal de visitas e cliques no WhatsApp',
+    ],
+  },
+  {
+    id: 'completo',
+    name: 'Completo',
+    price: '490',
+    fit: 'Para ter um sistema sob medida.',
+    intro: 'Tudo do Profissional, e mais:',
+    items: [
+      'Sistema próprio: reservas com painel, carrinho ou área do cliente',
+      'Recursos que impressionam: busca por voz, sugestões e 3D',
+      'Uma página nova por mês para suas campanhas',
+      'Ajustes com prioridade toda semana',
+      'Perfil da Empresa no Google cuidado junto com o site',
+    ],
+  },
+]
+
+export const purchase = { id: 'compra', name: 'Compra', price: '800' }
+
+export const planTerms = new Map([
+  ...plans.map((p) => [
+    p.id,
+    {
+      label: 'Plano ' + p.name,
+      terms: 'R$ ' + p.price + ' por mês, sem entrada.',
+      interest: 'assinatura do plano ' + p.name + ' (R$ ' + p.price + ' por mês)',
+    },
+  ]),
+  [
+    'compra',
+    {
+      label: 'Compra',
+      terms: 'A partir de R$ 800. O site é seu.',
+      interest: 'compra do site a partir de R$ 800',
+    },
+  ],
+])
+
+const ask = (text) => 'Oi, Codem! Quero uma prévia grátis e tenho interesse ' + text + '.'
+
+function tier(plan) {
+  return `<article class="tier tier-${plan.id}" aria-labelledby="tier-${plan.id}">
+    <header>
+      <h3 id="tier-${plan.id}">${plan.name}</h3>
+      ${plan.badge ? `<span class="tier-badge">${plan.badge}</span>` : ''}
+    </header>
+    ${plan.badge ? '<div class="tier-object" aria-hidden="true"><img src="/art/infinito.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></div>' : ''}
+    <p class="tier-fit">${plan.fit}</p>
+    <p class="offer-value"><strong><small>R$</small> ${plan.price}</strong> por mês</p>
+    <a href="${contact(ask('no plano ' + plan.name))}" data-brief data-plan="${plan.id}" class="action">
+      <span>Começar no <b>${plan.name}</b></span> ${icon('up')}
     </a>
+    <div class="tier-list">
+      <p>${plan.intro}</p>
+      <ul>${plan.items.map((item) => `<li>${icon('check')}<span>${item}</span></li>`).join('')}</ul>
+    </div>
   </article>`
 }
 
@@ -49,13 +123,30 @@ export function offers() {
     <div class="wrap">
       <div class="offers-head" data-rise>
         ${tag('Planos e valores')}
-        <h2 id="offers-title">Comprar ou assinar<i>?</i></h2>
-        <p>Você recebe a <strong>prévia grátis em até 24 horas</strong> nos dois formatos. Teste primeiro e escolha depois.</p>
+        <h2 id="offers-title">Seu site no ar por <span>R$ 90</span> ao mês<i>.</i></h2>
+        <p>Sem entrada e sem taxa de criação. Você recebe a <strong>prévia grátis em até 24 horas</strong> e só começa a pagar se aprovar.</p>
       </div>
-      <div class="offer-pair">
-        ${offer('Compra', 'A partir de', '800', '', 'O site é seu.', 'Você paga uma vez pelo site completo. O valor final depende das páginas e dos recursos que escolher.', 'chave', 'compra')}
-        ${offer('Assinatura', 'Sem taxa de criação', '89', 'por mês', 'Só a mensalidade.', 'É como assinar um streaming. Você não precisa comprar o site. Ele fica no ar enquanto a assinatura estiver ativa.', 'infinito', 'assinatura')}
-      </div>
+      <ul class="offer-perks" aria-label="Incluso em todos os planos">
+        <li>${icon('check')}Sem entrada</li>
+        <li>${icon('check')}Prévia grátis em 24 h</li>
+        <li>${icon('check')}Domínio e hospedagem inclusos</li>
+        <li>${icon('check')}Troque de plano quando quiser</li>
+      </ul>
+      <div class="tiers">${plans.map(tier).join('')}</div>
+      <article class="offer offer-compra" aria-labelledby="buy-title">
+        <div class="offer-object" aria-hidden="true"><img src="/art/chave.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></div>
+        <div class="buy-copy">
+          <p class="buy-kicker">Prefere não ter mensalidade?</p>
+          <h3 id="buy-title">Compre o site. Ele é seu.</h3>
+          <p>Você paga uma vez pelo site completo, no Pix, no cartão ou parcelado. O valor final depende das páginas e dos recursos que escolher.</p>
+        </div>
+        <div class="buy-side">
+          <p class="offer-value"><span>A partir de</span><strong><small>R$</small> ${purchase.price}</strong></p>
+          <a href="${contact(ask('na compra do site'))}" data-brief data-plan="compra" class="action">
+            <span>Quero <b>comprar</b></span> ${icon('up')}
+          </a>
+        </div>
+      </article>
     </div>
   </section>`
 }

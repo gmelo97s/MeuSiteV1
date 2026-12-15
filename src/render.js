@@ -53,13 +53,13 @@ function hero() {
       <canvas class="orbit-front"></canvas>
     </div>
     <div class="wrap intro">
-      ${tag('Estúdio de web design')}
+      ${tag('Sites por assinatura')}
       <h1 id="titulo"><span>Seu site em</span> <span>outra órbita<i>.</i></span></h1>
       <div class="mobile-pitch">
-        <p>Veja seu site antes de pagar.</p>
-        <span>Prévia grátis em até 24 horas.</span>
+        <p>Seu site a partir de R$ 90 por mês.</p>
+        <span>Sem entrada. Prévia grátis em até 24 horas.</span>
       </div>
-      <p class="lead">Criamos sites sob medida. Você compra ou assina. <br>Veja a prévia grátis em até <strong>24 horas.</strong></p>
+      <p class="lead">Sites sob medida por assinatura, a partir de <strong>R$ 90 por mês</strong>, sem entrada. <br>Veja a prévia grátis em até <strong>24 horas.</strong></p>
       <div class="actions">
         ${cta()}
         <button class="watch" data-film><span>${play}</span><b>Ver showreel</b><em>Ver filme</em> <small>00:24</small></button>
@@ -81,6 +81,7 @@ function dock() {
     <div class="stations">
       <a href="#topo" data-tab="inicio">${icon('house')}Início</a>
       <a href="#projetos" data-tab="projetos">${icon('cards')}Projetos</a>
+      <a href="#planos" data-tab="planos">${icon('tag')}Planos</a>
       <a href="#solucoes" data-tab="solucoes">${icon('planet')}Soluções</a>
     </div>
     ${cta('Pedir prévia')}
@@ -91,7 +92,7 @@ function footer(campaign) {
   return `<footer class="end">
     <div class="wrap">
       <div class="closing">
-        ${tag('Prévia grátis em até 24h')}
+        ${tag('A partir de R$ 90 por mês')}
         <h2>Sua marca.<br>Na tela do cliente<i>.</i></h2>
         ${cta('Quero ver meu site')}
       </div>
@@ -112,10 +113,10 @@ export function render(template, campaign, origin = '') {
 
   const title = campaign
     ? `Sites para ${campaign.label} | Codem`
-    : 'Codem • Sites sob medida para vender mais'
+    : 'Codem • Sites sob medida a partir de R$ 90 por mês'
   const description = campaign
-    ? campaign.lead + ' Prévia grátis em até 24 horas.'
-    : 'A Codem cria sites sob medida para o seu negócio. Receba uma prévia grátis em até 24 horas pelo WhatsApp e só pague se aprovar.'
+    ? campaign.lead + ' Sites a partir de R$ 90 por mês, sem entrada, com prévia grátis em até 24 horas.'
+    : 'A Codem cria sites sob medida para o seu negócio por assinatura, a partir de R$ 90 por mês, sem entrada. Receba uma prévia grátis em até 24 horas e só pague se aprovar.'
   const firstPaint = campaign
     ? ''
     : `<script>
@@ -146,9 +147,9 @@ export function render(template, campaign, origin = '') {
     <main id="conteudo" data-campaign="${campaign?.slug || ''}" data-label="${campaign?.label || ''}">
       ${campaign ? landing(campaign) + (campaign.slug === 'restaurantes' ? menu() : showcase(campaign)) + moment(campaign) : hero() + journey(campaigns)}
       ${portfolio(campaign)}
-      ${directory(campaigns, campaign)}
-      ${steps()}
       ${offers()}
+      ${steps()}
+      ${directory(campaigns, campaign)}
       ${faq(campaign)}
     </main>
     ${footer(campaign)}

@@ -39,7 +39,7 @@ export function mobileNavigation(reduced) {
       } else tab.removeAttribute('aria-current')
     })
     if (switches) menu.before(switches)
-    if (anchor && !['#projetos', '#solucoes', '#topo'].includes(anchor)) {
+    if (anchor && !['#projetos', '#planos', '#solucoes', '#topo'].includes(anchor)) {
       document.getElementById(anchor.slice(1))?.scrollIntoView({ behavior: 'instant' })
     } else {
       const top = previous !== active && remember ? positions.get(active) || 0 : 0
