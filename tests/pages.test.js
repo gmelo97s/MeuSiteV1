@@ -157,7 +157,7 @@ test('o cardápio oferece busca por voz e texto, pedido de exemplo e pizza 3D so
   assert.ok(gltf.images.every((image) => !image.uri))
 })
 
-test('os três planos, a compra e a parceria ficam disponíveis nas onze rotas', () => {
+test('assinar ou comprar, com o plano de R$ 90 em destaque, os outros planos e a parceria ficam disponíveis nas onze rotas', () => {
   for (const slug of ['', ...campaigns.map((c) => c.slug)]) {
     const page = html(slug)
     for (const marker of [
@@ -176,6 +176,8 @@ test('os três planos, a compra e a parceria ficam disponíveis nas onze rotas',
       'R$</small> 800</strong>',
       'prévia grátis em até 24 horas',
       'sem taxa de criação',
+      'Assinar ou <span>comprar</span>',
+      'class="offer offer-assinar"',
     ]) {
       assert.ok(page.includes(marker), slug + ' ' + marker)
     }

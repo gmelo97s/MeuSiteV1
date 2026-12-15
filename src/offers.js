@@ -99,54 +99,81 @@ export const planTerms = new Map([
 
 const ask = (text) => 'Oi, Codem! Quero uma prévia grátis e tenho interesse ' + text + '.'
 
-function tier(plan) {
-  return `<article class="tier tier-${plan.id}" aria-labelledby="tier-${plan.id}">
-    <header>
-      <h3 id="tier-${plan.id}">${plan.name}</h3>
-      ${plan.badge ? `<span class="tier-badge">${plan.badge}</span>` : ''}
-    </header>
-    ${plan.badge ? '<div class="tier-object" aria-hidden="true"><img src="/art/infinito.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></div>' : ''}
-    <p class="tier-fit">${plan.fit}</p>
-    <p class="offer-value"><strong><small>R$</small> ${plan.price}</strong> <span class="unit">por mês</span></p>
-    <a href="${contact(ask('no plano ' + plan.name))}" data-brief data-plan="${plan.id}" class="action">
-      <span>Começar no <b>${plan.name}</b></span> ${icon('up')}
-    </a>
+const price = (value) =>
+  `<p class="offer-value"><strong><small>R$</small> ${value}</strong> <span class="unit">por mês</span></p>`
+
+const list = (items) =>
+  `<ul>${items.map((item) => `<li>${icon('check')}<span>${item}</span></li>`).join('')}</ul>`
+
+// Os outros níveis aparecem como apoio: a escolha principal é assinar ou comprar.
+function upgrade(plan) {
+  return `<details class="upgrade upgrade-${plan.id}">
+    <summary>
+      <span class="upgrade-name"><b>${plan.name}</b><span>${plan.fit}</span></span>
+      ${price(plan.price)}
+      ${icon('chevron')}
+    </summary>
     <div class="tier-list">
       <p>${plan.intro}</p>
-      <ul>${plan.items.map((item) => `<li>${icon('check')}<span>${item}</span></li>`).join('')}</ul>
+      ${list(plan.items)}
+      <a href="${contact(ask('no plano ' + plan.name))}" data-brief data-plan="${plan.id}" class="action">
+        <span>Começar no <b>${plan.name}</b></span> ${icon('up')}
+      </a>
     </div>
-  </article>`
+  </details>`
 }
 
 export function offers() {
+  const [main, ...more] = plans
   return `<section class="offers" id="planos" aria-labelledby="offers-title">
     <div class="wrap">
       <div class="offers-head" data-rise>
         ${tag('Planos e valores')}
-        <h2 id="offers-title">Seu site no ar por <span>R$ 90</span> ao mês<i>.</i></h2>
-        <p>Sem entrada e sem taxa de criação. Você recebe a <strong>prévia grátis em até 24 horas</strong> e só começa a pagar se aprovar.</p>
+        <h2 id="offers-title">Assinar ou <span>comprar</span><i>?</i></h2>
+        <p>Primeiro você vê seu site: a <strong>prévia é grátis e fica pronta em até 24 horas</strong>. Gostou? Assine por R$ 90 ao mês ou compre de uma vez.</p>
       </div>
-      <ul class="offer-perks" aria-label="Incluso em todos os planos">
-        <li>${icon('check')}Sem entrada</li>
-        <li>${icon('check')}Prévia grátis em 24 h</li>
-        <li>${icon('check')}Domínio e hospedagem inclusos</li>
-        <li>${icon('check')}Troque de plano quando quiser</li>
-      </ul>
-      <div class="tiers">${plans.map(tier).join('')}</div>
-      <article class="offer offer-compra" aria-labelledby="buy-title">
-        <div class="offer-object" aria-hidden="true"><img src="/art/chave.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></div>
-        <div class="buy-copy">
-          <p class="buy-kicker">Prefere não ter mensalidade?</p>
-          <h3 id="buy-title">Compre o site. Ele é seu.</h3>
-          <p>Você paga uma vez pelo site completo, no Pix, no cartão ou parcelado. O valor final depende das páginas e dos recursos que escolher.</p>
-        </div>
-        <div class="buy-side">
+      <div class="choice">
+        <article class="offer offer-assinar" aria-labelledby="sub-title">
+          <div class="tier-object" aria-hidden="true"><img src="/art/infinito.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></div>
+          <header>
+            <p class="buy-kicker">Assinar</p>
+            <span class="tier-badge">Comece por aqui</span>
+          </header>
+          <h3 id="sub-title">Seu site no ar sem pagar a criação.</h3>
+          ${price(main.price)}
+          <p class="offer-note">Sem entrada e sem taxa de criação. Dá <strong>R$ 3 por dia</strong>.</p>
+          <ul class="offer-perks" aria-label="Sem risco para começar">
+            <li>${icon('check')}Sem entrada</li>
+            <li>${icon('check')}Prévia grátis em 24 h</li>
+            <li>${icon('check')}Só paga se aprovar</li>
+          </ul>
+          <a href="${contact(ask('no plano ' + main.name))}" data-brief data-plan="${main.id}" class="action">
+            <span>Quero meu site por <b>R$ 90</b></span> ${icon('up')}
+          </a>
+          <div class="tier-list">
+            <p>Tudo incluso no plano ${main.name}:</p>
+            ${list(main.items)}
+          </div>
+        </article>
+        <article class="offer offer-compra" aria-labelledby="buy-title">
+          <div class="offer-object" aria-hidden="true"><img src="/art/chave.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></div>
+          <header><p class="buy-kicker">Comprar</p></header>
+          <h3 id="buy-title">Pague uma vez. O site é seu.</h3>
           <p class="offer-value"><span>A partir de</span><strong><small>R$</small> ${purchase.price}</strong></p>
+          <p class="offer-note">No Pix, no cartão ou parcelado. O valor final depende das páginas e dos recursos que você escolher.</p>
           <a href="${contact(ask('na compra do site'))}" data-brief data-plan="compra" class="action">
             <span>Quero <b>comprar</b></span> ${icon('up')}
           </a>
-        </div>
-      </article>
+          <div class="tier-list">
+            <p>Na compra:</p>
+            ${list(['Pagamento único, sem mensalidade', 'O site passa a ser seu', 'Prévia grátis antes de decidir'])}
+          </div>
+        </article>
+      </div>
+      <div class="upgrades">
+        <p class="upgrades-title"><b>Precisa de mais que uma página?</b> A assinatura cresce com o seu negócio. Troque de plano quando quiser.</p>
+        <div class="upgrades-list">${more.map(upgrade).join('')}</div>
+      </div>
     </div>
   </section>`
 }
