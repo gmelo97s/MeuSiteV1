@@ -61,7 +61,7 @@ function header(campaign) {
 function badge() {
   return `<div class="badge" aria-hidden="true">
     <svg viewBox="0 0 200 200"><defs><path id="badge-path" d="M100 100m-80 0a80 80 0 1 1 160 0a80 80 0 1 1-160 0"/></defs>
-      <text><textPath href="#badge-path">SEM ENTRADA • PRÉVIA GRÁTIS • SEM ENTRADA • PRÉVIA GRÁTIS •</textPath></text></svg>
+      <text><textPath href="#badge-path" textLength="496" lengthAdjust="spacingAndGlyphs">SEM ENTRADA • PRÉVIA GRÁTIS • SEM ENTRADA • PRÉVIA GRÁTIS • </textPath></text></svg>
     <span><small>R$</small>90<em>por mês</em></span>
   </div>`
 }

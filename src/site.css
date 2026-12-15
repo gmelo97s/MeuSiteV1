@@ -484,11 +484,16 @@ h2 em {
   background: linear-gradient(#000a, transparent);
 }
 .screen-bar b {
+  flex-shrink: 0;
   font-size: 1.35em;
   letter-spacing: -0.04em;
   color: var(--tone);
 }
 .screen-bar span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   opacity: 0.75;
   font-size: 0.82em;
 }
@@ -679,24 +684,28 @@ h2 em {
 }
 
 /* Anel de telas */
-.ring-stage {
-  --radius: 360px;
+.hero-copy {
   position: relative;
-  height: 640px;
-  perspective: 1500px;
+  z-index: 3;
+}
+.ring-stage {
+  --radius: 280px;
+  position: relative;
+  height: 620px;
+  perspective: 1900px;
   display: grid;
   place-items: center;
   animation: fade 1.4s 0.3s var(--ease) both;
 }
 .ring {
   position: relative;
-  width: 190px;
-  height: 401px;
+  width: 168px;
+  height: 355px;
   transform-style: preserve-3d;
   animation: orbit 56s linear infinite;
 }
 .ring .phone {
-  --pw: 190px;
+  --pw: 168px;
 }
 @keyframes orbit {
   from {
@@ -2180,14 +2189,14 @@ h2 em {
 /* Tablet */
 @media (max-width: 1100px) {
   .ring-stage {
-    --radius: 300px;
+    --radius: 250px;
   }
   .ring {
-    width: 160px;
-    height: 338px;
+    width: 150px;
+    height: 317px;
   }
   .ring .phone {
-    --pw: 160px;
+    --pw: 150px;
   }
   .bento {
     grid-template-columns: 1fr 1fr;
