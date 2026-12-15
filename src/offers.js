@@ -107,7 +107,7 @@ function tier(plan) {
     </header>
     ${plan.badge ? '<div class="tier-object" aria-hidden="true"><img src="/art/infinito.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></div>' : ''}
     <p class="tier-fit">${plan.fit}</p>
-    <p class="offer-value"><strong><small>R$</small> ${plan.price}</strong> por mês</p>
+    <p class="offer-value"><strong><small>R$</small> ${plan.price}</strong> <span class="unit">por mês</span></p>
     <a href="${contact(ask('no plano ' + plan.name))}" data-brief data-plan="${plan.id}" class="action">
       <span>Começar no <b>${plan.name}</b></span> ${icon('up')}
     </a>

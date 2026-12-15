@@ -143,11 +143,15 @@
 .tier-profissional .tier-list p {
   color: #c9c9ce;
 }
+.offer-value .unit {
+  display: block;
+  margin-top: 6px;
+}
 .tier-object {
   position: absolute;
-  top: 9%;
-  right: -9%;
-  width: 52%;
+  top: 12%;
+  right: -16%;
+  width: 50%;
   aspect-ratio: 1;
   z-index: -1;
   pointer-events: none;
@@ -236,15 +240,23 @@
 .offer-compra {
   margin-top: clamp(14px, 1.5vw, 30px);
   display: grid;
-  grid-template-columns: 1.35fr 1fr;
-  gap: 20px 6%;
-  align-items: end;
+  grid-template-columns: 1.3fr minmax(120px, 0.55fr) 1fr;
+  grid-template-areas: 'copy art side';
+  gap: 20px 3%;
+  align-items: center;
+}
+.buy-copy {
+  grid-area: copy;
+}
+.buy-side {
+  grid-area: side;
 }
 .offer-compra .offer-object {
-  position: absolute;
-  top: -6%;
-  left: 47%;
-  width: clamp(150px, 17vw, 320px);
+  grid-area: art;
+  position: relative;
+  width: 100%;
+  max-width: 260px;
+  justify-self: center;
   aspect-ratio: 1;
   z-index: -1;
   pointer-events: none;
@@ -432,11 +444,6 @@ html:has(.partner[open]) {
   .offer h3 {
     font-size: 26px;
   }
-  .tier-object {
-    width: min(46%, 190px);
-    top: 7%;
-    right: -4%;
-  }
   .offer-value {
     margin: 22px 0 18px;
     font-size: 15px;
@@ -461,13 +468,22 @@ html:has(.partner[open]) {
     margin-top: 14px;
   }
   .offer-compra .offer-object {
+    position: absolute;
     left: auto;
-    right: -4%;
-    top: -2%;
-    width: min(40%, 160px);
+    right: -5%;
+    top: -4%;
+    width: min(34%, 140px);
   }
-  .offer-compra h3 {
-    max-width: 11ch;
+  .offer-value .unit {
+    display: inline;
+  }
+  .tier-object {
+    width: min(46%, 190px);
+    top: 7%;
+    right: -4%;
+  }
+  .offer-compra :is(.buy-kicker, h3) {
+    max-width: 70%;
   }
   .buy-copy > p:last-child {
     font-size: 15.5px;
