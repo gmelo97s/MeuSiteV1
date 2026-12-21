@@ -2,9 +2,11 @@ import { offers, partnerLink, partnerPanel } from './offers.js'
 import { showcase } from './showcase.js'
 import { menu } from './menu.js'
 import { campaigns } from './campaigns.js'
-import { icon, brand, tag, play, cta, phone } from './brand.js'
+import { icon, brand, play, cta, phone } from './brand.js'
 import { portfolio, steps, directory, faq, film } from './sections.js'
 import { journey } from './journey.js'
+import { objections } from './doubts.js'
+import { rival } from './rival.js'
 import { landing, moment } from './landing.js'
 
 function header(campaign) {
@@ -15,7 +17,7 @@ function header(campaign) {
         <nav aria-label="Principal" id="nav">
           <a href="#projetos">Projetos</a>
           <details class="dropdown">
-            <summary>Soluções ${icon('chevron')}</summary>
+            <summary>Seu ramo ${icon('chevron')}</summary>
             <div class="dropdown-menu">${campaigns
               .map(
                 (c) =>
@@ -26,11 +28,9 @@ function header(campaign) {
               .join('')}
             </div>
           </details>
-          ${campaign ? '' : '<a class="nav-brasa" href="/restaurantes/#cardapio">Cardápio 3D</a>'}
           <a href="#como-funciona">Como funciona</a>
           <a href="#planos">Planos</a>
           <a href="#duvidas">Dúvidas</a>
-          ${partnerLink}
           <a class="mobile-chat" href="https://wa.me/${phone}" target="_blank" rel="noopener noreferrer">Falar no WhatsApp ${icon('up')}</a>
         </nav>
         <a class="contact" href="https://wa.me/${phone}?text=Oi%2C%20Codem!%20Quero%20conversar%20sobre%20um%20site." target="_blank" rel="noopener noreferrer">Fale com a gente ${icon('up')}</a>
@@ -52,24 +52,21 @@ function hero() {
       </div>
       <canvas class="orbit-front"></canvas>
     </div>
+    ${rival()}
     <div class="wrap intro">
-      ${tag('Estúdio de web design')}
-      <h1 id="titulo"><span>Seu site em</span> <span>outra órbita<i>.</i></span></h1>
-      <div class="mobile-pitch">
-        <p>Veja seu site antes de pagar.</p>
-        <span>Prévia grátis em até 24 horas.</span>
-      </div>
-      <p class="lead">Criamos sites sob medida. Você compra ou assina. <br>Veja a prévia grátis em até <strong>24 horas.</strong></p>
+      <h1 id="titulo"><span>Você acha que</span> <span>não precisa</span> <span>de um site<i class="typing"><b>.</b><b>.</b><b>.</b></i></span></h1>
+      <p class="sting">Seu cliente procurou hoje. <b>E&nbsp;achou o concorrente.</b></p>
       <div class="actions">
-        ${cta()}
-        <button class="watch" data-film><span>${play}</span><b>Ver showreel</b><em>Ver filme</em> <small>00:24</small></button>
+        ${cta('Quero minha prévia grátis')}
+        <button class="watch" data-film><span>${play}</span><b>Ver 5 sites em 24 segundos</b></button>
       </div>
+      <p class="promise">${icon('check')}<span>Prévia grátis em até 24 horas. <strong>Só paga se aprovar.</strong></span></p>
     </div>
     <div class="wrap console">
       <a href="#a-noite" class="scrollhint" aria-label="Role para explorar"><span>${icon('down')}</span> <b>Role para explorar</b></a>
       <div class="switches">
         <button data-code aria-label="Modo código" aria-pressed="false">${icon('code')} <b>Modo código</b></button>
-        <button data-sound aria-label="Som off" aria-pressed="false"><span class="levels" aria-hidden="true">${'<i></i>'.repeat(7)}</span> <b>Som <span>off</span></b></button>
+        <button data-sound aria-label="Ligar o som" aria-pressed="false"><span class="levels" aria-hidden="true">${'<i></i>'.repeat(7)}</span> <b>Som <span>desligado</span></b></button>
       </div>
     </div>
     <audio preload="none" loop src="/media/orbita.m4a"></audio>
@@ -81,24 +78,31 @@ function dock() {
     <div class="stations">
       <a href="#topo" data-tab="inicio">${icon('house')}Início</a>
       <a href="#projetos" data-tab="projetos">${icon('cards')}Projetos</a>
-      <a href="#solucoes" data-tab="solucoes">${icon('planet')}Soluções</a>
+      <a href="#solucoes" data-tab="solucoes">${icon('planet')}Seu ramo</a>
     </div>
-    ${cta('Pedir prévia')}
+    ${cta('Prévia grátis')}
   </nav>`
 }
 
+// Na página inicial, o fim volta ao horário da história da Júlia.
 function footer(campaign) {
-  return `<footer class="end">
+  const last = campaign
+    ? '<h2>Sua marca.<br>Na tela do cliente<i>.</i></h2>'
+    : `<h2>Hoje, às 23h47, alguém vai procurar o que você vende<i>.</i></h2>
+        <p>Quem vai aparecer?</p>`
+  return `<footer class="end ${campaign ? '' : 'end-night'}">
+    ${campaign ? '' : '<img src="/art/noite.webp" alt="" class="end-city" width="1672" height="941" loading="lazy">'}
     <div class="wrap">
       <div class="closing">
-        ${tag('Prévia grátis em até 24h')}
-        <h2>Sua marca.<br>Na tela do cliente<i>.</i></h2>
-        ${cta('Quero ver meu site')}
+        ${last}
+        ${cta('Quero minha prévia grátis')}
       </div>
       ${campaign ? '' : `<button class="replay" data-replay>${play} Rever abertura</button>`}
       <div class="colophon">
         <a href="/" class="identity" aria-label="Codem, início">${brand}</a>
         <a class="number" href="https://wa.me/${phone}" target="_blank" rel="noopener noreferrer">WhatsApp &nbsp; ${phone.replace(/^55(\d{2})(\d{5})(\d{4})$/, '($1) $2-$3')} ${icon('up')}</a>
+        <a href="/restaurantes/#cardapio">Cardápio 3D</a>
+        ${partnerLink}
         <small>© ${new Date().getFullYear()} Codem</small>
         <a class="return" href="#topo" aria-label="Voltar ao topo">${icon('down')}</a>
       </div>
@@ -112,10 +116,17 @@ export function render(template, campaign, origin = '') {
 
   const title = campaign
     ? `Sites para ${campaign.label} | Codem`
-    : 'Codem • Sites sob medida para vender mais'
+    : 'Codem | Sites sob medida para o seu negócio'
   const description = campaign
     ? campaign.lead + ' Prévia grátis em até 24 horas.'
     : 'A Codem cria sites sob medida para o seu negócio. Receba uma prévia grátis em até 24 horas pelo WhatsApp e só pague se aprovar.'
+  // No link compartilhado, a página inicial abre com a mesma provocação do título.
+  const shared = campaign
+    ? [title, description]
+    : [
+        'Você acha que não precisa de um site...',
+        'Seu cliente procurou hoje. E achou o concorrente. Veja uma prévia grátis do seu site em até 24 horas.',
+      ]
   const firstPaint = campaign
     ? ''
     : `<script>
@@ -131,20 +142,20 @@ export function render(template, campaign, origin = '') {
     <meta property="og:type" content="website">
     <meta property="og:locale" content="pt_BR">
     <meta property="og:site_name" content="Codem">
-    <meta property="og:title" content="${title}">
-    <meta property="og:description" content="${description}">
+    <meta property="og:title" content="${shared[0]}">
+    <meta property="og:description" content="${shared[1]}">
     ${url ? `<link rel="canonical" href="${url}"><meta property="og:url" content="${url}">` : ''}
     <meta property="og:image" content="${cover}">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="${title}">
+    <meta property="og:image:alt" content="${shared[0]}">
     <meta name="twitter:image" content="${cover}">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="preload" as="image" fetchpriority="high" href="/art/${campaign?.slug || 'astronauta-luz'}.webp">`
   const body = `${campaign ? '' : '<dialog id="prelude" aria-label="Abertura da Codem"></dialog>'}${header(campaign)}
     <main id="conteudo" data-campaign="${campaign?.slug || ''}" data-label="${campaign?.label || ''}">
-      ${campaign ? landing(campaign) + (campaign.slug === 'restaurantes' ? menu() : showcase(campaign)) + moment(campaign) : hero() + journey(campaigns)}
+      ${campaign ? landing(campaign) + (campaign.slug === 'restaurantes' ? menu() : showcase(campaign)) + moment(campaign) : hero() + journey(campaigns) + objections()}
       ${portfolio(campaign)}
       ${directory(campaigns, campaign)}
       ${steps()}

@@ -1,4 +1,4 @@
-# Codem · Seu site em outra órbita
+# Codem · Você acha que não precisa de um site...
 
 Site comercial em português do Brasil. O Vite gera 11 entradas HTML estáticas com títulos, descrições, capas e links próprios. Todas compartilham o portfólio, o processo comercial e o pedido de prévia pelo WhatsApp.
 
@@ -19,7 +19,7 @@ npm run dev
 
 | Endereço | Público | O visitante experimenta |
 | --- | --- | --- |
-| `/` | Página principal | Comparar conversas, escolher a bolsa e simular pedidos dos dez ramos |
+| `/` | Página principal | Ver quem aparece na busca, comparar conversas, simular pedidos dos dez ramos e riscar as próprias objeções |
 | `/restaurantes/` | Restaurantes | Pedir por voz ou texto, combinar pratos e ver uma pizza em 3D |
 | `/bares/` | Bares e eventos | Escolher a programação e pedir uma mesa |
 | `/lojas/` | Lojas | Abrir a bolsa e conferir os detalhes antes de escolher a cor |
@@ -37,17 +37,21 @@ Para usar uma rota em campanha, acrescente os parâmetros de mídia depois da ba
 
 ## Experiência no celular
 
-Até 740 px, a barra inferior abre as abas Início, Projetos e Soluções. Projetos exibe as gravações verticais com navegação por gesto. Soluções oferece busca e uma grade de segmentos. Cada campanha tem chamada curta e demonstração por toque. O pedido de prévia abre em um painel que pode ser fechado pela alça. A indicação de movimento reduzido do sistema desativa as animações e a reprodução automática.
+Até 740 px, a barra inferior abre as abas Início, Projetos e Seu ramo. Os projetos também aparecem no meio da página inicial, com um botão de nome para cada um. Seu ramo oferece busca e uma grade de segmentos. Os três passos ficam um embaixo do outro. Em telas curtas, como um iPhone com a barra do navegador aberta, a promessa da abertura sai porque o botão fixo já diz o mesmo. Cada campanha tem chamada curta e demonstração por toque. O pedido de prévia abre em um painel que pode ser fechado pela alça. A indicação de movimento reduzido do sistema desativa as animações e a reprodução automática.
 
 ## Oferta da Codem
 
+Os valores ficam em `src/prices.js` e os testes impedem que um preço seja escrito em outro arquivo.
+
 A prévia é gratuita em até 24 horas nos dois formatos. Em `#planos`, a compra do site completo começa em R$ 800 e o cliente se torna proprietário. Na assinatura de R$ 89 por mês, o site fica disponível enquanto a assinatura estiver ativa, sem taxa de criação. Cada opção leva ao pedido de prévia com o formato escolhido. A ação geral de prévia funciona sem compromisso com um formato.
 
-O menu Seja parceiro abre um painel próprio. A área de atuação é opcional. A mensagem de parceria segue para o WhatsApp pelo mesmo número comercial e não inclui os dados da prévia. Não há cobrança, envio de mensagens ou cadastro automático de parceiros.
+O link Seja parceiro, no rodapé, abre um painel próprio. A área de atuação é opcional. A mensagem de parceria segue para o WhatsApp pelo mesmo número comercial e não inclui os dados da prévia. Não há cobrança, envio de mensagens ou cadastro automático de parceiros.
 
 ## Roteiro de revisão
 
 - Abra `/` em uma sessão nova. A animação do coelho dura 4,34 segundos. Use Escape, role ou toque em Pular abertura para ir diretamente ao site. O botão Rever abertura no rodapé repete a cena. Links com fragmento e páginas de anúncio pulam a abertura.
+- No topo, o cartão ao lado do astronauta troca de busca sozinho e mostra quem apareceu.
+- Em `/#objecoes`, a linha laranja risca cada objeção enquanto a resposta aparece. Toque em qualquer uma para ir direto a ela, ou pause no botão.
 - Em `/#a-noite`, leia as duas mensagens. Em `/#vitrine`, mude a cor da bolsa e toque em Ver mensagem. Em `/#pedido`, troque o segmento e confira a mensagem de exemplo. A simulação não abre o WhatsApp.
 - Nas nove campanhas com álbum, abra `#por-dentro`. Use as opções, arraste a imagem ou avance com as setas. O botão de prévia abre o contato comercial da Codem.
 - Em `/restaurantes/#cardapio`, digite ou diga “quero algo leve”. Escolha acompanhamentos e confira o total em Ver pedido. A busca por texto funciona sem microfone.
@@ -72,7 +76,10 @@ Para gerar um sitemap e endereços absolutos de compartilhamento, informe a orig
 | Mudança | Arquivo |
 | --- | --- |
 | Telefone do WhatsApp, logotipo e ícones | `src/brand.js` |
-| Planos, parcerias e mensagens de preço | `src/offers.js`, `src/offers-ui.js`, `src/offers.css`, `src/brief.js` e `src/sections.js` |
+| Preços | `src/prices.js` |
+| Planos e parcerias | `src/offers.js`, `src/offers-ui.js` e `src/offers.css` |
+| Buscas do cartão da abertura | `src/rival.js` e `src/rival-ui.js` |
+| Objeções e respostas | `src/doubts.js`, `src/doubts-ui.js` e `src/doubts.css` |
 | Mensagem e etapas da prévia | `src/brief.js` e `src/brief.css` |
 | Texto, cor, simulação e FAQ de cada segmento | `src/campaigns.js` |
 | Estrutura das campanhas e do celular interativo | `src/landing.js` e `src/landing.css` |

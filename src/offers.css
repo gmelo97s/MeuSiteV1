@@ -102,7 +102,7 @@
   letter-spacing: -0.05em;
 }
 .offer-value {
-  font-size: clamp(14px, 1.06vw, 21px);
+  font-size: clamp(16px, 1.16vw, 22px);
   font-weight: 480;
   line-height: 1.1;
   margin-block: clamp(36px, 4.4vw, 86px) clamp(30px, 3vw, 60px);
@@ -168,6 +168,36 @@
 }
 .offer.offer-assinatura .action:focus-visible {
   outline-color: white;
+}
+.offer-both {
+  display: grid;
+  grid-template-columns: 1fr 1.7fr;
+  align-items: start;
+  gap: 24px 5%;
+  margin-top: clamp(30px, 3.2vw, 62px);
+}
+.offer-both h3 {
+  font-size: clamp(23px, 1.95vw, 39px);
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+}
+.offer-both ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(10px, 0.95vw, 18px) 6%;
+}
+.offer-both li {
+  display: flex;
+  gap: 12px;
+  font-size: clamp(17px, 1.28vw, 25px);
+  line-height: 1.38;
+  letter-spacing: -0.026em;
+}
+.offer-both .icon {
+  margin-top: 0.12em;
+  color: #bc380d;
+  stroke-width: 2.2;
 }
 html:has(.partner[open]) {
   overflow: hidden;
@@ -319,7 +349,7 @@ html:has(.partner[open]) {
   }
   .offer-value {
     margin: 26px 0 18px;
-    font-size: 14px;
+    font-size: 16px;
   }
   .offer-value strong {
     font-size: clamp(50px, 14vw, 70px);
@@ -335,8 +365,17 @@ html:has(.partner[open]) {
     font-size: 20px;
   }
   .offer .action {
-    height: 49px;
-    font-size: 16px;
+    height: 52px;
+    font-size: 17px;
+  }
+  .offer-both {
+    display: block;
+    margin-top: 30px;
+  }
+  .offer-both ul {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 16px;
   }
   .partner {
     margin: auto auto 0;
@@ -350,7 +389,7 @@ html:has(.partner[open]) {
     font-size: 16px;
   }
   .partner label span {
-    font-size: 14px;
+    font-size: 15px;
     padding-inline: 13px;
   }
   .partner .action {
@@ -360,7 +399,7 @@ html:has(.partner[open]) {
 }
 @media (max-width: 360px) {
   .offer-value {
-    font-size: 13px;
+    font-size: 15px;
   }
   .offer-assinatura .offer-object {
     width: 36%;

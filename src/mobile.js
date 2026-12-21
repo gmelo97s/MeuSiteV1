@@ -1,23 +1,6 @@
 export const compact = matchMedia('(max-width: 740px)')
 
 export function mobileNavigation(reduced) {
-  const steps = document.querySelector('.process-list')
-  const controls = [...document.querySelectorAll('.step-nav button')]
-  const stepSize = () => steps.children[1].offsetLeft - steps.children[0].offsetLeft
-  steps.addEventListener(
-    'scroll',
-    () => {
-      const index = Math.round(steps.scrollLeft / stepSize())
-      controls.forEach((control, i) => control.setAttribute('aria-pressed', String(index === i)))
-    },
-    { passive: true },
-  )
-  controls.forEach((control, i) =>
-    control.addEventListener('click', () => {
-      steps.scrollTo({ left: stepSize() * i, behavior: reduced.matches ? 'instant' : 'smooth' })
-    }),
-  )
-
   const html = document.documentElement
   const tabs = Array.from(document.querySelectorAll('.stations a'))
   const switches = document.querySelector('.switches')
@@ -59,11 +42,8 @@ export function mobileNavigation(reduced) {
   }
 
   function setup() {
-    if (compact.matches) {
-      steps.tabIndex = 0
-      activate(location.hash, false)
-    } else {
-      steps.removeAttribute('tabindex')
+    if (compact.matches) activate(location.hash, false)
+    else {
       delete html.dataset.mobile
       if (switches) document.querySelector('.console').append(switches)
       active = null

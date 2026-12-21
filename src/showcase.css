@@ -121,7 +121,7 @@
 }
 .peek-end small {
   display: block;
-  font-size: clamp(12px, 0.92vw, 16px);
+  font-size: clamp(15px, 1vw, 19px);
   margin-top: 14px;
   color: #565451;
 }
@@ -265,7 +265,7 @@
   background: var(--tone);
 }
 .album-bar span {
-  font: 500 13px var(--mono);
+  font-size: 15px;
   letter-spacing: 0.03em;
   color: #5b5855;
 }
@@ -362,7 +362,7 @@
   }
   .peek-choice label span {
     padding-inline: clamp(9px, 3.2vw, 19px);
-    font-size: clamp(13px, 3.5vw, 16px);
+    font-size: clamp(14px, 3.7vw, 17px);
   }
   .album {
     width: 100%;

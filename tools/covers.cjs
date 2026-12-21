@@ -3,16 +3,15 @@ const { chromium } = require('playwright')
 const { mkdirSync, writeFileSync } = require('node:fs')
 
 const css = `
-  .header nav,.contact,.console,.actions,.pitch .lead,.pitch .conditions,.demo-label {display:none}
+  .header nav,.contact,.console,.actions,.promise,.pitch .lead,.pitch .conditions,.demo-label {display:none}
   .header-row {height:146px}
   .identity {width:216px}
   .landing,.hero {height:630px;min-height:0;padding:70px 0 0}
   .hero {padding-top:24px}
-  .hero .lead {font-size:24px;max-width:540px;line-height:1.26;margin-top:28px;color:#28282d}
-  .hero h1 {font-size:100px}
-  .intro .tag {display:none}
+  .hero h1 {font-size:88px}
+  .sting {font-size:25px;max-width:none;margin-top:24px}
   .launch {width:88%;gap:18px;grid-template-columns:59fr 41fr}
-  .pitch .tag {font-size:18px;letter-spacing:.06em;color:#27272d;margin-bottom:22px}
+  .pitch .tag {font-size:21px;color:#27272d;margin-bottom:22px}
   .landing h1 {font-size:72px;line-height:1.02}
   .example {transform:translateY(-35px)}
   .demo {width:265px}

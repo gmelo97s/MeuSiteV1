@@ -1,4 +1,5 @@
 import { icon, tag, phone } from './brand.js'
+import { prices } from './prices.js'
 
 const partnership = 'Oi, Codem! Quero conversar sobre uma parceria para oferecer sites aos meus clientes.'
 const contact = (text) => 'https://wa.me/' + phone + '?text=' + encodeURIComponent(text)
@@ -44,6 +45,14 @@ function offer(title, term, amount, unit, subtitle, copy, asset, plan) {
   </article>`
 }
 
+// O que a Codem resolve nos dois formatos, em palavras de quem nunca teve um site.
+const handled = [
+  'Endereço do site',
+  'Hospedagem e segurança',
+  'Preparação para o Google',
+  'Códigos para anunciar na Meta e no Google',
+]
+
 export function offers() {
   return `<section class="offers" id="planos" aria-labelledby="offers-title">
     <div class="wrap">
@@ -53,8 +62,12 @@ export function offers() {
         <p>Você recebe a <strong>prévia grátis em até 24 horas</strong> nos dois formatos. Teste primeiro e escolha depois.</p>
       </div>
       <div class="offer-pair">
-        ${offer('Compra', 'A partir de', '800', '', 'O site é seu.', 'Você paga uma vez pelo site completo. O valor final depende das páginas e dos recursos que escolher.', 'chave', 'compra')}
-        ${offer('Assinatura', 'Sem taxa de criação', '89', 'por mês', 'Só a mensalidade.', 'É como assinar um streaming. Você não precisa comprar o site. Ele fica no ar enquanto a assinatura estiver ativa.', 'infinito', 'assinatura')}
+        ${offer('Compra', 'A partir de', prices.compra, '', 'O site é seu.', 'Você paga uma vez pelo site completo. O valor final depende das páginas e dos recursos que escolher.', 'chave', 'compra')}
+        ${offer('Assinatura', 'Sem taxa de criação', prices.assinatura, 'por mês', 'Só a mensalidade.', 'É como assinar um streaming. Você não precisa comprar o site. Ele fica no ar enquanto a assinatura estiver ativa.', 'infinito', 'assinatura')}
+      </div>
+      <div class="offer-both" data-rise>
+        <h3>Nos dois, a parte técnica é com a gente.</h3>
+        <ul>${handled.map((item) => `<li>${icon('check')}${item}</li>`).join('')}</ul>
       </div>
     </div>
   </section>`

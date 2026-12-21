@@ -175,9 +175,9 @@ dialog.brief {
   margin: 0 -6px 36px 0;
 }
 .brief-bar span {
-  font: 500 12px/1.3 var(--mono, monospace);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-size: 15px;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
 }
 .brief-step {
   color: var(--dim);
@@ -228,7 +228,7 @@ dialog.brief {
   font-weight: 400;
 }
 .brief-panel .brief-plan {
-  font-size: 14px;
+  font-size: 16px;
   text-wrap: pretty;
 }
 .brief-plan strong {
@@ -277,7 +277,7 @@ dialog.brief {
   pointer-events: none;
 }
 .brief-panel .brief-error {
-  font-size: 14px;
+  font-size: 15px;
   margin-top: 5px;
   color: #a02a0a;
 }
@@ -315,7 +315,7 @@ dialog.brief {
 }
 .brief-actions p {
   margin-top: 12px;
-  font-size: 14px;
+  font-size: 15px;
 }
 .brief .brief-skip {
   font-size: 15px;
@@ -490,7 +490,7 @@ dialog.brief {
     grid-column: 1;
     grid-row: 1;
     margin: 0;
-    font-size: 11px;
+    font-size: 14px;
     letter-spacing: 0;
     white-space: nowrap;
   }
@@ -562,7 +562,7 @@ dialog.brief {
   .brief-panel label {
     margin: 15px 0 7px 2px;
     color: #171717;
-    font-size: 14px;
+    font-size: 16px;
   }
   .brief-panel :is(input, select) {
     caret-color: #b62e00;
@@ -614,7 +614,7 @@ dialog.brief {
   }
   .brief.brief-compact .brief-panel label {
     margin: 5px 0 3px;
-    font-size: 13px;
+    font-size: 14px;
   }
   .brief.brief-compact :is(input, select) {
     height: 44px;

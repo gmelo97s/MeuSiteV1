@@ -1,4 +1,5 @@
 import './brief.css'
+import { prices } from './prices.js'
 
 const sectors = [
   'Restaurantes',
@@ -19,16 +20,16 @@ const plans = new Map([
     'compra',
     {
       label: 'Compra',
-      terms: 'A partir de R$ 800. O site é seu.',
-      interest: 'compra do site a partir de R$ 800',
+      terms: `A partir de R$ ${prices.compra}. O site é seu.`,
+      interest: `compra do site a partir de R$ ${prices.compra}`,
     },
   ],
   [
     'assinatura',
     {
       label: 'Assinatura',
-      terms: 'R$ 89 por mês, sem taxa de criação.',
-      interest: 'assinatura de R$ 89 por mês, sem taxa de criação',
+      terms: `R$ ${prices.assinatura} por mês, sem taxa de criação.`,
+      interest: `assinatura de R$ ${prices.assinatura} por mês, sem taxa de criação`,
     },
   ],
 ])

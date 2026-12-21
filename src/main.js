@@ -8,6 +8,8 @@ import { initBrief } from './brief.js'
 import { phone } from './brand.js'
 import { initJourney } from './journey-ui.js'
 import { initSpace } from './space.js'
+import { initRival } from './rival-ui.js'
+import { initDoubts } from './doubts-ui.js'
 
 const $ = (selector, parent = document) => parent.querySelector(selector)
 const $$ = (selector, parent = document) => [...parent.querySelectorAll(selector)]
@@ -58,9 +60,9 @@ function media() {
 
   function displaySound(on) {
     enabled = on
-    sound.setAttribute('aria-label', on ? 'Som on' : 'Som off')
+    sound.setAttribute('aria-label', on ? 'Desligar o som' : 'Ligar o som')
     sound.setAttribute('aria-pressed', String(on))
-    $('b span', sound).textContent = on ? 'on' : 'off'
+    $('b span', sound).textContent = on ? 'ligado' : 'desligado'
   }
   function syncAudio() {
     if (!audio) return
@@ -153,7 +155,7 @@ function gallery() {
     panel.hidden = panel.inert = false
     buttons.forEach((btn, j) => btn.setAttribute('aria-pressed', String(index === j)))
     const track = buttons[index].parentElement
-    if (!compact.matches && track.scrollWidth > track.clientWidth) {
+    if (track.scrollWidth > track.clientWidth) {
       track.scrollBy({
         left: buttons[index].getBoundingClientRect().left - (innerWidth - buttons[index].offsetWidth) / 2,
         behavior: reduced.matches ? 'instant' : 'smooth',
@@ -328,6 +330,29 @@ function reveals() {
     { rootMargin: '0px 0px 0px 0px' },
   )
   $$('[data-rise]').forEach((el) => observer.observe(el))
+
+  // O ponto laranja cai de cima e completa cada título: o mesmo ponto, seção por seção.
+  const drops = new IntersectionObserver(
+    (entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue
+        drops.unobserve(target)
+        if (reduced.matches) continue
+        target.animate(
+          [
+            { top: '-46vh', opacity: 0, easing: 'cubic-bezier(.45,0,.9,.55)' },
+            { opacity: 1, offset: 0.14 },
+            { top: 0, offset: 0.6, easing: 'ease-out' },
+            { top: '-.15em', offset: 0.77, easing: 'ease-in' },
+            { top: 0 },
+          ],
+          { duration: 920, delay: 240, fill: 'backwards' },
+        )
+      }
+    },
+    { rootMargin: '0px 0px -14% 0px' },
+  )
+  $$('main h2 > i, .closing h2 > i').forEach((el) => drops.observe(el))
 }
 
 mobileNavigation(reduced)
@@ -352,6 +377,8 @@ if (slug) {
   demonstration()
 } else {
   initJourney(reduced)
+  initRival(reduced)
+  initDoubts(reduced)
   const onReveal = initSpace(reduced)
   initPrelude({ reduced, onReveal })
 }

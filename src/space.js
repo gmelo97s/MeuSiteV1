@@ -141,7 +141,8 @@ export function initSpace(reduced) {
   const explorer = get('.explorer'),
     suit = get('.suit'),
     bg = get('.ground'),
-    intro = get('.intro')
+    intro = get('.intro'),
+    card = get('.rival')
   const img = get('.astronaut'),
     grid = get('.ascii'),
     button = document.querySelector('[data-code]')
@@ -174,6 +175,9 @@ export function initSpace(reduced) {
     explorer.style.transform = `translate3d(${x * 1.5}%,${y + lift - progress * 14}%,0) scale(${1 + progress * 0.45}) rotate(${roll - progress * 10}deg)`
     bg.style.transform = `translate3d(${-x * 2}%,${-y * 4 + progress * 21}%,0) scale(${1.04 - lift * 0.048 + progress * 0.16})`
     intro.style.transform = `translate3d(0,${-progress * 13}%,0)`
+    // O cartão boia ao contrário do traje, como se estivesse mais perto de quem olha.
+    card.style.transform = `translate3d(${x * 15}px,${y * 11 - lift * 5 - progress * 190}px,0) rotate(${roll * 0.7 - 2}deg)`
+    card.style.opacity = Math.max(0, 1 - progress * 2.4)
     stars.draw(t, x, y, progress, coded)
     orbit.draw(t, x, y, progress, coded)
     if (coded) ascii?.(t)
@@ -195,7 +199,7 @@ export function initSpace(reduced) {
   })
   function reveal() {
     if (reduced.matches) return
-    const parts = [...intro.querySelectorAll('.tag,h1 span,.lead,.mobile-pitch')]
+    const parts = [...intro.querySelectorAll('h1 > span,.sting,.actions,.promise')]
     parts.forEach((el, i) =>
       el.animate(
         [

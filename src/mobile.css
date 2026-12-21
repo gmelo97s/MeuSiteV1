@@ -1,7 +1,7 @@
 .app-title,
 .mobile-project,
 .dock,
-.mobile-pitch,
+.project em,
 .watch em,
 .enlarge,
 main:not([data-campaign='']) .directory {
@@ -30,7 +30,7 @@ main:not([data-campaign='']) .directory {
     -webkit-user-select: none;
     user-select: none;
   }
-  [data-mobile='inicio'] :is(.work, .directory),
+  [data-mobile='inicio'] .directory,
   [data-mobile='projetos'] main > section:not(.work),
   [data-mobile='solucoes'] main > section:not(.directory),
   [data-mobile='solucoes'] .end,
@@ -155,7 +155,7 @@ main:not([data-campaign='']) .directory {
     justify-content: center;
     height: 50px;
     gap: 2px;
-    font-size: 10.5px;
+    font-size: 12px;
     font-weight: 530;
     letter-spacing: -0.018em;
     color: #414145;
@@ -215,7 +215,7 @@ main:not([data-campaign='']) .directory {
       width: 14px;
     }
     .stations a {
-      font-size: 10px;
+      font-size: 11px;
       height: 46px;
     }
   }
@@ -238,39 +238,71 @@ main:not([data-campaign='']) .directory {
     justify-content: space-between;
     align-items: center;
     position: static;
-    padding: calc(var(--header) + clamp(15px, 3svh, 30px)) 0 calc(var(--floor) + clamp(14px, 2.6svh, 29px));
+    padding: calc(var(--header) + clamp(15px, 3svh, 30px)) 0 calc(var(--floor) + 10px);
   }
-  [data-mobile] .intro .tag,
-  [data-mobile] .intro .lead,
   [data-mobile] .console,
-  [data-mobile] .hero .action,
-  .hero .watch b {
+  [data-mobile] .intro .actions {
     display: none;
   }
   [data-mobile] .hero h1 {
-    font-size: clamp(43px, min(16.5vw, 7.9svh), 94px);
+    font-size: var(--size);
     font-weight: 550;
     line-height: 0.96;
-    letter-spacing: -0.068em;
+    letter-spacing: -0.066em;
     position: relative;
     z-index: 2;
   }
   [data-mobile] .hero h1 span {
     margin: 0 auto;
   }
-  [data-mobile] .intro .actions {
-    order: 1;
-    margin: auto 0 0;
-    align-self: center;
+  [data-mobile] .sting {
+    max-width: none;
+    margin-top: 12px;
+    font-size: var(--say);
+    line-height: 1.25;
+    letter-spacing: -0.032em;
+    position: relative;
+    z-index: 2;
   }
-  [data-mobile] .intro .watch,
+  [data-mobile] .sting b {
+    display: block;
+  }
+  [data-mobile] .promise {
+    max-width: none;
+    max-height: var(--promise);
+    overflow: hidden;
+    margin: auto 0 0;
+    gap: 7px;
+    font-size: clamp(14px, 3.85vw, 18px);
+    letter-spacing: -0.03em;
+    position: relative;
+    z-index: 2;
+  }
+  [data-mobile] .promise .icon {
+    width: 17px;
+  }
+  [data-mobile] .rival {
+    right: auto;
+    left: 50%;
+    translate: -50% 0;
+    top: auto;
+    bottom: calc(var(--floor) + 13px + var(--promise));
+    width: min(76vw, 310px);
+    padding: 9px;
+    border-radius: 23px;
+    font-size: 16px;
+    text-align: left;
+  }
+  [data-mobile] .rival li {
+    min-height: 2.25em;
+  }
   .work .watch {
     padding: 0 17px;
     height: 42px;
     gap: 9px;
     border-radius: 32px;
     font-weight: 540;
-    font-size: 14px;
+    font-size: 15px;
     background-color: #ffffffd9;
     color: #18181a;
     border: 1px solid #15151a23;
@@ -288,30 +320,6 @@ main:not([data-campaign='']) .directory {
   [data-mobile] .watch em {
     display: inline;
     font-style: normal;
-  }
-  [data-mobile] .watch small {
-    display: inline;
-    font: 480 13px Geist;
-    color: #505056;
-    margin-left: 0;
-    letter-spacing: -0.02em;
-    font-variant-numeric: tabular-nums;
-  }
-  .mobile-pitch {
-    order: 2;
-    display: block;
-    margin: clamp(17px, 2.6svh, 26px) 10px 0;
-  }
-  .mobile-pitch p {
-    font-size: clamp(21px, 6vw, 29px);
-    font-weight: 550;
-    letter-spacing: -0.045em;
-    line-height: 1.2;
-  }
-  .mobile-pitch span {
-    font-size: clamp(15px, 4.2vw, 18px);
-    line-height: 1.6;
-    color: #4a4a50;
   }
   [data-mobile] .space::after {
     background: linear-gradient(to top, #fff 1%, #ffffffcf 15%, transparent 30%);
@@ -350,17 +358,21 @@ main:not([data-campaign='']) .directory {
 
 @media (max-width: 740px) {
   [data-mobile] .hero {
-    --size: clamp(43px, min(16.5vw, 7.9svh), 94px);
-    --art-top: calc(var(--header) + clamp(15px, 3svh, 30px) + 1.92 * var(--size) + 1px);
+    --size: clamp(37px, min(13.7vw, 6.5svh), 78px);
+    --say: clamp(17px, min(4.8vw, 2.4svh), 25px);
+    --art-top: calc(var(--header) + clamp(15px, 3svh, 30px) + 2.88 * var(--size) + 2.5 * var(--say) + 14px);
+    /* Em tela curta (iPhone com a barra do navegador aberta) a promessa sai: o botão de baixo já diz. */
+    --promise: clamp(0px, calc((100svh - 700px) * 99), 38px);
+    --art: clamp(
+      251px,
+      calc(max(630px, 100svh) - var(--art-top) - 112px - var(--promise) - var(--safe-bottom)),
+      min(105vw, 49svh)
+    );
   }
   [data-mobile] .explorer {
     top: var(--art-top);
     translate: -50% 0;
-    width: clamp(
-      251px,
-      calc(max(630px, 100svh) - var(--art-top) - 186px - var(--safe-bottom)),
-      min(105vw, 49svh)
-    );
+    width: var(--art);
   }
   [data-mobile] .work,
   [data-mobile] .directory {
@@ -368,13 +380,28 @@ main:not([data-campaign='']) .directory {
     padding: calc(var(--header) + 15px) 0 calc(var(--floor) + 16px);
     background: #fff;
   }
-  [data-mobile] .section-heading .app-title {
+  /* Na página inicial os projetos vêm no meio da leitura, com o título deles. */
+  [data-mobile='inicio'] .work {
+    min-height: 0;
+    padding: 56px 0 50px;
+  }
+  [data-mobile='inicio'] .work .section-heading {
+    display: block;
+  }
+  [data-mobile='inicio'] .work .section-heading .watch {
+    margin-top: 18px;
+  }
+  [data-mobile='inicio'] .work h2 {
+    font-size: min(10.4vw, 48px);
+    letter-spacing: -0.055em;
+  }
+  [data-mobile]:not([data-mobile='inicio']) .section-heading .app-title {
     display: block;
     font-size: clamp(34px, 9.4vw, 48px);
     letter-spacing: -0.055em;
     font-weight: 625;
   }
-  [data-mobile] :is(.work, .directory) .section-heading :is(.tag, h2:not(.app-title)) {
+  [data-mobile]:not([data-mobile='inicio']) :is(.work, .directory) .section-heading h2 {
     display: none;
   }
   [data-mobile] .work .section-heading {
@@ -390,7 +417,8 @@ main:not([data-campaign='']) .directory {
     height: 39px;
     gap: 7px;
   }
-  [data-mobile] .work .watch b {
+  [data-mobile]:not([data-mobile='inicio']) .work .watch b,
+  [data-mobile='inicio'] .work .watch em {
     display: none;
   }
   [data-mobile] .work .gallery {
@@ -548,7 +576,7 @@ main:not([data-campaign='']) .directory {
   }
   .mobile-project span {
     color: #505054;
-    font-size: 14px;
+    font-size: 15px;
     letter-spacing: -0.01em;
   }
   .mobile-project strong {
@@ -566,40 +594,41 @@ main:not([data-campaign='']) .directory {
     margin: 8px auto 0;
     max-width: 34ch;
   }
+  /* Cada projeto tem um botão com nome, em vez de pontinhos. */
   [data-mobile] .work .titles {
-    order: 2;
-    margin: 4px 0 0;
     display: flex;
-    gap: 0;
-    justify-content: center;
-    width: 100%;
+    gap: 5px;
+    width: auto;
+    margin: 0 calc(12px - var(--gutter)) 15px;
     padding: 0;
+    overflow: auto hidden;
+    scrollbar-width: none;
   }
   [data-mobile] .work .project {
-    width: 28px;
-    height: 42px;
-    border: none;
-    padding: 0;
-    display: grid;
-    place-items: center;
-  }
-  [data-mobile] .work .project::after {
-    display: none;
-  }
-  [data-mobile] .work .project::before {
-    content: '';
-    width: 7px;
-    height: 7px;
-    background: #7b7b7b;
-    border-radius: 10px;
+    flex: 1 0 auto;
+    justify-content: center;
+    height: 44px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 30px;
+    background: #f1f1f4;
+    color: #35353a;
     transition:
-      width 0.32s,
-      background 0.32s;
+      background 0.3s,
+      color 0.3s;
   }
-  [data-mobile] .work .project[aria-pressed='true']::before {
-    width: 22px;
-    background: var(--accent);
+  [data-mobile] .work .project em {
+    display: block;
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 530;
+    letter-spacing: -0.03em;
   }
+  [data-mobile] .work .project[aria-pressed='true'] {
+    background: #151516;
+    color: #fff;
+  }
+  [data-mobile] .work .project::after,
   [data-mobile] .work .project img {
     display: none;
   }
@@ -661,9 +690,6 @@ main:not([data-campaign='']) .directory {
     border-radius: 21px;
     box-shadow: 0 4px 16px #0002;
   }
-  [data-mobile] .poster-number {
-    font-size: 11px;
-  }
   [data-mobile] .poster-bottom {
     font-size: clamp(17px, 4.9vw, 24px);
     gap: 3px;
@@ -695,7 +721,6 @@ main:not([data-campaign='']) .directory {
   }
 }
 
-.step-nav,
 .header nav .mobile-chat {
   display: none;
 }
@@ -725,63 +750,30 @@ main:not([data-campaign='']) .directory {
   [data-mobile] .process .section-heading {
     margin-bottom: 25px;
   }
+  /* Os três passos ficam um embaixo do outro: dá para ler tudo sem descobrir que arrasta. */
   [data-mobile] .process-list {
-    display: flex;
-    gap: 14px;
-    width: 100vw;
-    overflow: auto;
-    scroll-snap-type: x mandatory;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-    margin-inline: calc(var(--gutter) * -1);
-    padding-inline: 8vw;
-  }
-  [data-mobile] .process-list::-webkit-scrollbar {
-    display: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
   [data-mobile] .process-list li {
-    flex: 0 0 84vw;
-    scroll-snap-align: center;
-    position: relative;
-    padding: 24px;
+    padding: 20px 22px 23px;
     border: 0;
     border-radius: 25px;
     background: #fff;
     margin: 0;
   }
-  [data-mobile] .process-list .eyebrow {
-    display: none;
-  }
   [data-mobile] .process-list .diagram {
-    max-width: 320px;
+    width: 178px;
+    margin: 0 0 12px -14px;
   }
   [data-mobile] .process-list h3 {
-    font-size: 23px;
+    font-size: 24px;
     font-weight: 600;
   }
   [data-mobile] .process-list p {
-    font-size: 16px;
-    line-height: 1.4;
-  }
-  [data-mobile] .step-nav {
-    display: flex;
-    justify-content: center;
-    gap: 5px;
-    margin-top: 17px;
-  }
-  [data-mobile] .step-nav button {
-    font-size: 14px;
-    font-weight: 530;
-    letter-spacing: -0.02em;
-    border-radius: 30px;
-    background: #e3e3e7;
-    transition: background 0.3s;
-    width: 46px;
-    height: 42px;
-  }
-  [data-mobile] .step-nav button[aria-pressed='true'] {
-    color: white;
-    background: #181818;
+    font-size: 17px;
+    line-height: 1.42;
   }
   [data-mobile] .faq {
     padding-block: 54px;
@@ -835,11 +827,18 @@ main:not([data-campaign='']) .directory {
       center,
       56% 12%;
   }
+  [data-mobile] .end-city {
+    object-position: 63% 0;
+    opacity: 0.7;
+  }
+  [data-mobile] .end-night .closing {
+    padding-top: 118px;
+  }
   [data-mobile] .end .identity {
     height: 38px;
   }
   [data-mobile] .colophon .number {
-    font-size: 14px;
+    font-size: 16px;
   }
   [data-mobile] .end .number .icon {
     width: 12px;

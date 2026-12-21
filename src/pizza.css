@@ -64,9 +64,9 @@ dialog.pizza {
   display: flex;
   align-items: center;
   gap: 8px;
-  font: 500 12px/1.2 var(--mono);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-size: 15px;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
   color: #ff9364;
 }
 .pizza-info h2 {
@@ -190,7 +190,7 @@ dialog.pizza {
   }
   .pizza-hint {
     margin-top: 10px;
-    font-size: 13px;
+    font-size: 14px;
   }
   .pizza-ar {
     margin: 0 20px;

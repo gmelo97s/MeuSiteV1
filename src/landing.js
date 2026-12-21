@@ -28,7 +28,7 @@ export function landing(c) {
         <h1><span class="wide-copy">${c.headline.slice(0, -emphasis.length)}<span class="emphasis">${emphasis.slice(0, -1)}<i>${emphasis.at(-1)}</i></span></span><span class="compact-copy">${c.mobile.title.slice(0, -1)}<i>${c.mobile.title.slice(-1)}</i></span></h1>
         <p class="lead">${c.lead}</p>
         <div class="actions">${cta(c.cta)}${hasMenu ? menuLink : testOrder}</div>
-        <p class="conditions">${icon('check')} Prévia grátis em até 24h. Só pague se aprovar.</p>
+        <p class="conditions">${icon('check')} Prévia grátis em até 24 horas. Só paga se aprovar.</p>
       </div>
       <div class="example" id="exemplo">
         <div class="launch-shadow" aria-hidden="true"></div>

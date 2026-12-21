@@ -1,9 +1,10 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync, statSync } from 'node:fs'
+import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { campaigns } from '../src/campaigns.js'
 import { phone } from '../src/brand.js'
+import { prices } from '../src/prices.js'
 
 const html = (slug = '') => readFileSync(join('dist', slug, 'index.html'), 'utf8')
 const home = html()
@@ -167,8 +168,8 @@ test('a compra, a assinatura e a parceria ficam disponíveis nas onze rotas', ()
       'id="parceiros"',
       'data-plan="compra"',
       'data-plan="assinatura"',
-      'R$ 800',
-      'R$ 89 por mês',
+      'R$ ' + prices.compra,
+      'R$ ' + prices.assinatura + ' por mês',
       'prévia grátis em até 24 horas',
       'sem taxa de criação',
     ]) {
@@ -181,4 +182,35 @@ test('a compra, a assinatura e a parceria ficam disponíveis nas onze rotas', ()
     assert.ok(!page.includes('horizonte.webp'))
   }
   assert.ok(home.includes('/art/astronauta-luz.webp'))
+})
+
+test('o preço mora em um arquivo só', () => {
+  for (const file of readdirSync('src')) {
+    if (!file.endsWith('.js') || file === 'prices.js') continue
+    const source = readFileSync(join('src', file), 'utf8')
+    for (const value of Object.values(prices)) {
+      assert.doesNotMatch(source, new RegExp('R\\$(&nbsp;|\\s)?' + value + '\\b(?! ?px)'), file)
+    }
+  }
+})
+
+test('a página inicial provoca, responde às objeções e mostra os projetos no caminho', () => {
+  assert.match(home.replace(/<[^>]+>/g, ''), /Você acha que não precisa de um site\.\.\./)
+  assert.match(home, /class="rival found" aria-hidden="true"/)
+  const doubts = [...home.matchAll(/class="doubt" aria-pressed="(?:true|false)" aria-describedby="(.*?)"/g)]
+  assert.equal(doubts.length, 6)
+  for (const [, id] of doubts) assert.ok(home.includes(`id="${id}"`), id)
+  const ids = ['pedido', 'objecoes', 'projetos', 'solucoes', 'como-funciona', 'planos', 'duvidas']
+  const positions = ids.map((id) => home.indexOf(`id="${id}"`))
+  assert.ok(positions.every((p, i) => p > 0 && (!i || p > positions[i - 1])))
+  for (const { slug } of campaigns) assert.doesNotMatch(html(slug), /id="objecoes"|class="rival/)
+})
+
+test('os textos falam com leigo e as marcas de exemplo são identificadas', () => {
+  assert.ok(home.includes('A Alva é uma marca inventada para este exemplo.'))
+  for (const slug of ['', ...campaigns.map((c) => c.slug)]) {
+    const page = html(slug)
+    assert.doesNotMatch(page, /showreel\b(?! da Codem)|Som off|>Soluções|site da Codem para a/i, slug)
+    assert.doesNotMatch(page, /class="step-nav"|class="poster-number"/, slug)
+  }
 })

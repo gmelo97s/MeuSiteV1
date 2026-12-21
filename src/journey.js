@@ -53,7 +53,7 @@ function socialPost() {
 
 function itemPage() {
   return `<div class="item-preview">
-      <p class="comparison-label">No site da Codem para a Alva</p>
+      <p class="comparison-label">No site</p>
       <div class="item-page">
         <div class="item-head">
           <b>ALVA</b><span>COLEÇÃO LUA</span>
@@ -90,7 +90,6 @@ function storefront() {
   return `<section class="storefront" id="vitrine" aria-labelledby="store-title">
     <div class="wrap">
       <div class="store-intro" data-rise>
-        ${tag('Da foto à escolha')}
         <h2 id="store-title">O post atrai.<br> O site responde<i>.</i></h2>
         <p>Pelo link da bio, a Júlia viu o preço, conferiu as medidas e escolheu a cor. <strong>Agora é a sua vez.</strong></p>
       </div>
@@ -105,6 +104,7 @@ function storefront() {
         </div>
         ${itemPage()}
       </div>
+      <small class="made-up">A Alva é uma marca inventada para este exemplo.</small>
     </div>
   </section>`
 }
@@ -166,7 +166,7 @@ function simulate(campaigns) {
         <small>Simulação. Nenhuma mensagem é enviada.</small>
       </div>
       <div class="order-links">
-        ${cta('Quero minha prévia')}
+        ${cta('Quero minha prévia grátis')}
         <a class="order-more" href="/lojas/"><span>Ver sites para lojas</span> ${icon('up')}</a>
       </div>
     </div>

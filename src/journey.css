@@ -76,7 +76,7 @@
   align-items: center;
   gap: 12px;
   letter-spacing: -0.01em;
-  font-size: clamp(14px, 1.05vw, 19px);
+  font-size: clamp(15px, 1.12vw, 21px);
   font-weight: 560;
   color: #f5f3f1;
 }
@@ -143,7 +143,7 @@
 }
 .night-foot small {
   color: #b5b1ae;
-  font-size: clamp(12px, 0.85vw, 16px);
+  font-size: clamp(15px, 1vw, 19px);
 }
 /* Do feed à ficha de produto */
 .storefront {
@@ -181,6 +181,13 @@
   margin-top: clamp(34px, 4.3vw, 94px);
   perspective: 1500px;
 }
+.made-up {
+  display: block;
+  margin-top: clamp(20px, 1.9vw, 36px);
+  text-align: right;
+  color: #55555c;
+  font-size: clamp(15px, 1vw, 19px);
+}
 .comparison-label {
   font-size: clamp(16px, 1.25vw, 22px);
   letter-spacing: -0.032em;
@@ -199,7 +206,7 @@
   will-change: transform;
 }
 .post {
-  font-size: clamp(13px, 1.05vw, 20px);
+  font-size: clamp(14px, 1.08vw, 20px);
   line-height: 1.33;
   transform: translate3d(0, var(--post-y, 0px), 0) rotateY(var(--post-turn, 0deg));
 }
@@ -243,7 +250,7 @@
 }
 .bio-path {
   text-align: center;
-  font-size: clamp(13px, 1.04vw, 19px);
+  font-size: clamp(15px, 1.1vw, 20px);
   font-weight: 510;
 }
 .bio-path svg {
@@ -636,9 +643,8 @@
   width: 18px;
 }
 .order-product {
-  font: 500 clamp(11px, 0.88vw, 16px) var(--mono);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  font-size: clamp(15px, 1.12vw, 20px);
+  letter-spacing: -0.02em;
   color: #4c4c54;
   margin: 24px 0 5px;
 }
@@ -733,14 +739,14 @@
 }
 @media (max-width: 860px) {
   .item-details {
-    font-size: 13px;
+    font-size: 15px;
   }
   .item-head {
     padding: 0.91em 1.23em;
   }
   .item-next {
     padding: 0 1em;
-    font-size: 13px;
+    font-size: 15px;
   }
   .post-head {
     padding: 10px 12px;
@@ -784,7 +790,7 @@
   }
   .story .tag {
     margin-bottom: 18px;
-    font-size: 10px;
+    font-size: 16px;
   }
   .night-lead {
     max-width: min(58%, 26ch);
@@ -809,7 +815,7 @@
   }
   .night-message h3,
   .night-message h3 span {
-    font-size: 13px;
+    font-size: 15px;
     gap: 9px;
   }
   .night-message p {
@@ -822,10 +828,10 @@
     gap: 6px;
   }
   .night-foot small {
-    font-size: 11px;
+    font-size: 14px;
   }
   .night-foot a {
-    font-size: 14px;
+    font-size: 16px;
     gap: 5px;
   }
   .storefront {
@@ -841,7 +847,7 @@
   }
   .store-intro .tag,
   .order .tag {
-    font-size: 11px;
+    font-size: 16px;
     margin-bottom: 16px;
   }
   .store-intro > p:last-of-type,
@@ -871,7 +877,7 @@
     grid-area: 1/2;
     padding: 5px 0 0;
     gap: 7px;
-    font-size: 14px;
+    font-size: 15px;
   }
   .post .post-head b {
     width: 24px;
@@ -887,7 +893,7 @@
     padding: 2px 4px 6px 0;
     grid-area: 2/2;
     color: #4e4846;
-    font-size: 14px;
+    font-size: 15px;
     align-self: center;
   }
   .post figcaption b,
@@ -925,7 +931,7 @@
     font-size: 1em;
   }
   .item-head span {
-    font-size: 10px;
+    font-size: 12px;
   }
   .item-content {
     grid-template-columns: 45% 55%;
@@ -941,7 +947,7 @@
     margin: 0.3em 0 0.1em;
   }
   .item-details > p {
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.28;
   }
   .item-details > p span {
@@ -953,7 +959,7 @@
     margin-top: 13px;
   }
   .item-details legend {
-    font-size: 13px;
+    font-size: 14px;
   }
   .item-details legend b {
     display: block;
@@ -967,7 +973,7 @@
   }
   .item-next {
     padding-inline: 12px;
-    font-size: 13px;
+    font-size: 15px;
     min-height: 42px;
     gap: 3px;
   }
@@ -1035,7 +1041,7 @@
     padding: 15px;
   }
   .order-meta {
-    font-size: 14px;
+    font-size: 15px;
   }
   .order-reply {
     font-size: 16px;
@@ -1054,7 +1060,7 @@
   }
   .order-sample label span {
     padding: 0.45em 0.9em;
-    font-size: 14px;
+    font-size: 16px;
     min-height: 43px;
   }
   .sector-control {
@@ -1078,14 +1084,14 @@
 }
 @media (max-width: 365px) {
   .night-foot small {
-    font-size: 10px;
+    font-size: 13px;
   }
   .item-details {
     padding-inline: 9px;
   }
   .item-next {
     padding-inline: 8px;
-    font-size: 12px;
+    font-size: 14px;
   }
   .swatches label {
     min-width: 41px;
@@ -1103,7 +1109,7 @@
 
 .order-preview > small {
   color: #57575b;
-  font-size: clamp(12px, 0.89vw, 16px);
+  font-size: clamp(15px, 1vw, 19px);
 }
 .order-preview::before {
   border-color: color-mix(in srgb, var(--glow) 52%, #15152035);

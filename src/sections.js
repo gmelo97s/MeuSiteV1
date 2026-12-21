@@ -1,8 +1,10 @@
 import { icon, tag, play, cta, phone } from './brand.js'
+import { prices } from './prices.js'
 
 const projects = [
   {
     id: 'bolsa',
+    short: 'Loja',
     title: 'Bolsa & Verso',
     type: 'Loja de acessórios',
     art: 'lojas',
@@ -15,6 +17,7 @@ const projects = [
   },
   {
     id: 'drinks',
+    short: 'Cardápio',
     title: 'Mitte',
     type: 'Cardápio digital',
     art: 'bares',
@@ -27,6 +30,7 @@ const projects = [
   },
   {
     id: 'pet',
+    short: 'Pet shop',
     title: 'Zoobotica',
     type: 'Pet shop e hotel',
     art: 'pet-shops',
@@ -39,6 +43,7 @@ const projects = [
   },
   {
     id: 'escola',
+    short: 'Escola',
     title: 'Acqua Fisio Fortunata',
     type: 'Escola de natação',
     art: 'natacao',
@@ -51,6 +56,7 @@ const projects = [
   },
   {
     id: 'reservas',
+    short: 'Reservas',
     title: 'Mitte',
     type: 'Reservas de eventos',
     art: 'festa',
@@ -73,8 +79,8 @@ export function portfolio(campaign) {
   return `<section id="projetos" class="work section">
     <div class="wrap">
       <div class="section-heading" data-rise>
-        <div>${tag('Projetos selecionados')}<h2>Um clique. E depois<i>?</i></h2><div role="heading" aria-level="1" class="app-title">Projetos</div></div>
-        <button class="watch" data-film><span>${play}</span><b>Assistir aos 5 projetos</b><em>Filme</em> <small>00:24</small></button>
+        <div><h2>Não acredite em mim.<br> Veja funcionando<i>.</i></h2><div role="heading" aria-level="1" class="app-title">Projetos</div></div>
+        <button class="watch" data-film><span>${play}</span><b>Ver os 5 em 24 segundos</b><em>Ver filme</em></button>
       </div>
       <div class="gallery">
         <div class="titles" role="group" aria-label="Escolha um projeto">
@@ -82,7 +88,7 @@ export function portfolio(campaign) {
             .map(
               (p) => `<button class="project" aria-controls="case-${p.id}" aria-pressed="${p === active}">
             <img src="/art/${p.art}.webp" loading="lazy" alt="" width="65" height="70">
-            <span><b>${p.title}</b><small>${p.type}</small></span>${icon('right')}
+            <span><b>${p.title}</b><small>${p.type}</small></span><em>${p.short}</em>${icon('right')}
           </button>`,
             )
             .join('')}
@@ -120,7 +126,7 @@ export function directory(campaigns, campaign) {
   return `<section class="directory section" id="solucoes">
     <div class="atlas">
       <div class="wrap section-heading" data-rise>
-        <div>${tag('Soluções por segmento')}<h2>Qual é o seu<br> negócio<i>?</i></h2><div role="heading" aria-level="1" class="app-title">Soluções</div></div>
+        <div><h2>Qual é o seu<br> negócio<i>?</i></h2><div role="heading" aria-level="1" class="app-title">Qual é o seu ramo?</div></div>
         <form class="finder" role="search" aria-label="Encontrar o seu segmento">
           <label>${icon('search')}<input type="search" maxlength="72" aria-label="Ramo do negócio" placeholder="Ex. pizzaria, salão, dentista…" autocomplete="off" enterkeyhint="go"></label>
           <div class="suggestion" aria-live="polite">
@@ -141,7 +147,6 @@ export function directory(campaigns, campaign) {
               i,
             ) => `<a class="poster" href="/${c.slug}/" data-segment="${c.slug}" style="--tint:${c.color};--offset:${i * 10}%">
           <img src="/art/${c.slug}.webp" loading="${campaign ? 'lazy' : 'eager'}" fetchpriority="low" width="587" height="887" alt="">
-          <span class="poster-number">/${String(i + 1).padStart(2, '0')}</span>
           <span class="poster-bottom">${c.label} ${icon('up')}</span>
         </a>`,
           )
@@ -197,13 +202,10 @@ export function steps() {
       <ol class="process-list" aria-label="Etapas da criação">${process
         .map(
           ([h, p], i) => `
-        <li data-rise><span class="eyebrow">0${i + 1} / 03</span>${diagram(i)}<h3>${h}</h3><p>${p}</p></li>`,
+        <li data-rise>${diagram(i)}<h3>${h}</h3><p>${p}</p></li>`,
         )
         .join('')}
       </ol>
-      <div class="step-nav" role="group" aria-label="Escolha uma etapa">
-        ${process.map(([name], i) => `<button aria-label="0${i + 1} · ${name}" aria-pressed="${i === 0}">0${i + 1}</button>`).join('')}
-      </div>
     </div>
   </section>`
 }
@@ -211,7 +213,7 @@ export function steps() {
 const questions = [
   [
     'Quanto custa um site da Codem?',
-    'A compra do site completo começa em R$ 800. A assinatura custa R$ 89 por mês, sem taxa de criação. Nos dois formatos, a prévia é grátis e chega em até 24 horas.',
+    `A compra do site completo começa em R$ ${prices.compra}. A assinatura custa R$ ${prices.assinatura} por mês, sem taxa de criação. Nos dois formatos, a prévia é grátis e chega em até 24 horas.`,
   ],
   [
     'O que eu recebo em 24 horas?',
