@@ -1,3 +1,6 @@
+/* os atalhos do topo param com a tela inteira à vista */
+.projetos, .preco, .perguntas { scroll-margin-top: calc(var(--topo) * -1); }
+
 /* ---------- Três números ---------- */
 .dados { background: var(--papel); padding: 72px var(--m); position: relative; }
 .dados .palco { display: grid; gap: 40px; }
