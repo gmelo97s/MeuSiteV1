@@ -1,61 +1,49 @@
 import { defineConfig } from 'vite'
-import { campaigns } from './src/campaigns.js'
-import { render } from './src/render.js'
+import { ramos } from './src/dados/ramos.js'
+import { corpo, cabeca } from './src/pagina/render.js'
 
 const { SITE_URL, VERCEL_ENV, VERCEL_PROJECT_PRODUCTION_URL, VERCEL_URL } = process.env
-const domain = VERCEL_ENV === 'production' ? VERCEL_PROJECT_PRODUCTION_URL || VERCEL_URL : VERCEL_URL
-const origin = SITE_URL ? new URL(SITE_URL).origin : domain ? new URL('https://' + domain).origin : ''
+const dominio = VERCEL_ENV === 'production' ? VERCEL_PROJECT_PRODUCTION_URL || VERCEL_URL : VERCEL_URL
+const origem = SITE_URL ? new URL(SITE_URL).origin : dominio ? 'https://' + dominio : ''
+const montar = (html, slug) => html.replace('<!--cabeca-->', () => cabeca(slug, origem)).replace('<!--corpo-->', () => corpo(slug)).replace('<html lang="pt-BR">', slug ? `<html lang="pt-BR" data-ramo="${slug}">` : '<html lang="pt-BR">')
 
-// Match the directory URLs served by Vercel, including campaign query strings.
-function routeCampaigns(server) {
-  server.middlewares.use((req, res, next) => {
-    const [path] = req.url.split('?')
-    if (!campaigns.some((item) => path === '/' + item.slug)) return next()
-    res.writeHead(308, { Location: path + '/' + req.url.slice(path.length) }).end()
+// Uma página inicial e dez páginas de ramo, para os anúncios. Todas saem prontas em HTML.
+function barra(servidor) {
+  servidor.middlewares.use((req, res, proximo) => {
+    const [caminho, resto = ''] = req.url.split(/(?=\?)/)
+    if (!ramos.some((r) => caminho === '/' + r.slug)) return proximo()
+    res.writeHead(308, { Location: caminho + '/' + resto }).end()
   })
 }
 
-// Use the same markup in development and in all eleven static entry points.
-// The browser only downloads the behavior for HTML that's already readable.
 export default defineConfig({
-  build: { target: 'es2020', assetsInlineLimit: 0 },
+  build: { target: 'es2020', assetsInlineLimit: 0, cssCodeSplit: false },
   plugins: [
     {
-      name: 'codem-pages',
+      name: 'codem-paginas',
       enforce: 'post',
-      configureServer: routeCampaigns,
-      configurePreviewServer: routeCampaigns,
+      configureServer: barra,
+      configurePreviewServer: barra,
       transformIndexHtml(html, ctx) {
-        if (ctx.server) {
-          const path = (ctx.originalUrl || ctx.path).split(/[?#]/)[0].split('/')[1]
-          return render(
-            html,
-            campaigns.find((item) => item.slug === path),
-          )
-        }
+        if (!ctx.server) return
+        const slug = (ctx.originalUrl || ctx.path).split(/[?#]/)[0].split('/')[1]
+        return montar(html, ramos.some((r) => r.slug === slug) ? slug : undefined)
       },
-      generateBundle(_, bundle) {
-        const page = bundle['index.html']
-        const template = page.source.toString()
-        page.source = render(template, null, origin)
-        if (origin) {
-          const urls = ['/'].concat(campaigns.map((item) => '/' + item.slug + '/'))
-          this.emitFile({
-            type: 'asset',
-            fileName: 'sitemap.xml',
-            source:
-              '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
-              urls.map((u) => '<url><loc>' + origin + u + '</loc></url>').join('\n') +
-              '</urlset>',
-          })
+      generateBundle(_, pacote) {
+        const pagina = pacote['index.html']
+        let modelo = pagina.source.toString()
+        // o estilo vai dentro da página: a primeira tela não espera outro arquivo
+        for (const nome of Object.keys(pacote).filter((n) => n.endsWith('.css'))) {
+          const folha = pacote[nome].source.toString().trim()
+          modelo = modelo.replace(new RegExp(`<link rel="stylesheet"[^>]*${nome.split('/').pop()}"[^>]*>`), () => `<style>${folha}</style>`)
+          if (modelo.includes(folha)) delete pacote[nome]
         }
-        for (const item of campaigns) {
-          this.emitFile({
-            type: 'asset',
-            fileName: item.slug + '/index.html',
-            source: render(template, item, origin),
-          })
-        }
+        pagina.source = montar(modelo)
+        for (const r of ramos) this.emitFile({ type: 'asset', fileName: r.slug + '/index.html', source: montar(modelo, r.slug) })
+        if (!origem) return
+        const urls = ['/'].concat(ramos.map((r) => '/' + r.slug + '/'))
+        this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls.map((u) => `<url><loc>${origem}${u}</loc></url>`).join('') + '</urlset>\n' })
+        this.emitFile({ type: 'asset', fileName: 'robots.txt', source: `User-agent: *\nAllow: /\nSitemap: ${origem}/sitemap.xml\n` })
       },
     },
   ],

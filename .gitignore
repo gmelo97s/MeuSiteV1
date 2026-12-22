@@ -1,9 +1,4 @@
 node_modules
 dist
-.DS_Store
-*.local
 .vercel
-scripts/cards/seq
-scripts/cards/raw
-scripts/cards/cframes-*
-scripts/cards/ctest-*
+.DS_Store

@@ -1,23 +1,23 @@
 <!doctype html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-    <meta name="theme-color" content="#ffffff">
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/manifest.webmanifest">
-    <meta name="apple-mobile-web-app-title" content="Codem">
-    <script>
-      if (matchMedia('(max-width: 740px)').matches) {
-        const tab = location.hash.slice(1)
-        document.documentElement.dataset.mobile = ['projetos', 'solucoes'].includes(tab) ? tab : 'inicio'
-      }
-    </script>
-    <!--codem-head-->
-    <link rel="stylesheet" href="/src/style.css">
-    <link rel="stylesheet" href="/src/mobile.css">
-    <script type="module" src="/src/main.js"></script>
-  </head>
-  <body><!--codem-body--></body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<!--cabeca-->
+<link rel="icon" type="image/svg+xml" href="/marca/favicon.svg">
+<link rel="apple-touch-icon" href="/marca/icone.png">
+<script>
+(function(d){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  d.classList.add('anima')
+  var visto; try { visto = sessionStorage.getItem('codem-visto') } catch (e) {}
+  if (!visto && !location.hash) d.classList.add('abrindo')
+  setTimeout(function(){ if (!window.codemPronto) d.classList.remove('anima','abrindo') }, 7000)
+})(document.documentElement)
+</script>
+<link rel="stylesheet" href="/src/estilo/tudo.css">
+<script type="module" src="/src/main.js"></script>
+</head>
+<body><!--corpo--></body>
 </html>

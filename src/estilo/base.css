@@ -1,0 +1,114 @@
+@font-face {
+  font-family: Geist;
+  src: url('/fontes/geist.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --papel: #fff;
+  --nevoa: #f4f4f2;
+  --tinta: #0a0a0a;
+  --tinta-2: #5c5c58;
+  --borda: #83837e;
+  --linha: #dededa;
+  --laranja: #ff5826;
+  --azul: #1f4fe0;
+  --m: clamp(20px, 3.9vw, 64px);
+  --topo: 64px;
+  --sai: cubic-bezier(0.16, 1, 0.3, 1);
+  --vai: cubic-bezier(0.7, 0, 0.2, 1);
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--topo); background: var(--papel); }
+body {
+  font-family: Geist, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.4;
+  letter-spacing: -0.012em;
+  color: var(--tinta);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+img, video, svg { display: block; max-width: 100%; }
+img, video { height: auto; }
+button, input, select { font: inherit; letter-spacing: inherit; color: inherit; border: 0; background: none; border-radius: 0; }
+button { cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+a { color: inherit; }
+ol, ul { list-style: none; }
+i, em { font-style: normal; }
+s { text-decoration: none; }
+b, strong { font-weight: 620; }
+[tabindex='-1']:focus { outline: 0; }
+:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; border-radius: 6px; }
+[data-tema='escuro'] :focus-visible { outline-color: #8fb0ff; }
+
+h1, h2 { font-weight: 640; letter-spacing: -0.058em; line-height: 0.92; text-wrap: balance; }
+h2 { font-size: clamp(46px, 12.2vw, 156px); }
+h3 { font-weight: 620; letter-spacing: -0.03em; line-height: 1.08; }
+
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pular { position: fixed; left: 12px; top: -80px; z-index: 99; background: var(--tinta); color: #fff; padding: 12px 18px; border-radius: 99px; }
+.pular:focus { top: 12px; }
+
+/* Topo */
+.topo {
+  position: fixed; inset: 0 0 auto; z-index: 60; height: var(--topo);
+  display: flex; align-items: center; gap: 28px; padding: 0 var(--m);
+  color: var(--tinta); transition: color 0.4s, transform 0.6s var(--sai); pointer-events: none;
+}
+.topo > * { pointer-events: auto; }
+.abrindo .topo { transition: color 0.4s; }
+.topo-logo { padding: 12px 0; }
+.topo-logo svg { height: 17px; width: auto; }
+.topo nav { display: none; }
+.topo .botao { margin-left: auto; }
+.topo::before { content: ''; position: absolute; inset: 0; background: var(--papel); opacity: 0; transition: opacity 0.35s; z-index: -1; pointer-events: none; }
+.topo-logo, .topo nav { transition: opacity 0.35s, transform 0.5s var(--sai); }
+html[data-topo='escuro'] .topo { color: #fff; }
+html[data-topo='escuro'] .topo::before { background: #000; }
+/* depois da história: some ao descer, volta com fundo ao subir. O botão fica. */
+html[data-rola='desce'] .topo-logo, html[data-rola='desce'] .topo nav { opacity: 0; transform: translateY(-18px); pointer-events: none; }
+html[data-rola='sobe'] .topo::before { opacity: 1; }
+/* o contorno separa o botão do que passa por baixo; no preço cada cartão já tem o seu */
+html[data-rola] .topo .botao { box-shadow: 0 0 0 4px var(--papel); }
+html[data-rola][data-topo='escuro'] .topo .botao { box-shadow: 0 0 0 4px #000; }
+html[data-rola='some'] .topo:not(:focus-within) { transform: translateY(-110%); }
+html[data-rola] .topo:focus-within .topo-logo, html[data-rola] .topo:focus-within nav { opacity: 1; transform: none; pointer-events: auto; }
+html[data-rola] .topo:focus-within::before { opacity: 1; }
+html[data-topo='escuro'] .topo .botao { background: #fff; color: var(--tinta); }
+
+/* Botão: laranja só para enviar */
+.botao {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 14px;
+  min-height: 58px; padding: 6px 6px 6px 24px; border-radius: 99px;
+  background: var(--tinta); color: #fff; font-weight: 580; font-size: 17px; letter-spacing: -0.02em; text-decoration: none; white-space: nowrap;
+  transition: background 0.4s, color 0.4s, box-shadow 0.3s;
+}
+.botao i { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--laranja); color: var(--tinta); transition: transform 0.5s var(--sai); }
+.botao i svg { width: 22px; transition: transform 0.5s var(--sai); }
+.botao.contorno { background: none; color: var(--tinta); box-shadow: inset 0 0 0 2px var(--tinta); }
+.botao.grande { min-height: 68px; font-size: 19px; padding-left: 28px; }
+.botao.grande i { width: 56px; height: 56px; }
+.botao.mini-cta { min-height: 42px; font-size: 14.5px; padding: 0 17px; }
+.botao.mini-cta i { display: none; }
+@media (hover: hover) {
+  .botao:hover i svg { transform: translate(3px, -3px); }
+  .botao:hover i { transform: scale(1.08); }
+}
+
+@media (min-width: 900px), (min-width: 640px) and (max-height: 500px) {
+  :root { --topo: 76px; }
+  body { font-size: 18px; }
+  .topo nav { display: flex; gap: 26px; margin-left: auto; font-size: 15.5px; font-weight: 540; }
+  .topo nav a { text-decoration: none; padding: 10px 0; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 8px) / 0 1.5px no-repeat; transition: background-size 0.4s var(--sai); }
+  .topo nav a:hover { background-size: 100% 1.5px; }
+  .topo .botao { margin-left: 0; }
+  .topo-logo svg { height: 19px; }
+  .botao.mini-cta { min-height: 46px; font-size: 15.5px; padding: 0 20px; }
+}
+
+.pal { display: inline-block; overflow: hidden; padding: 0.06em 0.05em 0.17em; margin: -0.06em -0.05em -0.17em; vertical-align: top; }
+.pal > span { display: inline-block; will-change: transform; }
