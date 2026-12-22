@@ -1,4 +1,4 @@
-import { porSlug, endereco } from '../dados/ramos.js'
+import { porSlug, endereco, doOficio } from '../dados/ramos.js'
 
 // Quem está contando a história. Começa com um exemplo e vira o negócio do visitante
 // assim que ele escreve o nome. Nada sai do aparelho: só entra na mensagem do WhatsApp.
@@ -11,15 +11,18 @@ export function mudar(novo) {
 export const ouvir = (f) => ouvintes.add(f)
 
 export function atual() {
-  const r = porSlug(estado.ramo) || porSlug('servicos')
+  const r = doOficio(porSlug(estado.ramo) || porSlug('servicos'), estado.nome)
   const nome = estado.nome || r.nome
   return { r, nome, endereco: endereco(nome) || 'seunegocio' }
 }
 
 export function mensagem({ nome, ramo, insta, plano }) {
-  const r = porSlug(ramo)
+  const r = doOficio(porSlug(ramo), nome)
   const partes = ['Pode mandar o link da minha prévia!']
-  if (nome) partes.push(`Meu negócio é ${nome}${r ? ', ' + r.dito : ''}.`)
+  // "Barbearia do Zé, barbearia" seria repetir
+  const liso = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  const jaDiz = r && nome && liso(nome).includes(liso(r.dito).split(' ')[0].slice(0, 6))
+  if (nome) partes.push(`Meu negócio é ${nome}${r && !jaDiz ? ', ' + r.dito : ''}.`)
   else if (r) partes.push(`Meu negócio é ${r.dito}.`)
   if (insta) partes.push(`Instagram: @${insta}.`)
   if (plano === 'mes') partes.push('Quero por mês.')

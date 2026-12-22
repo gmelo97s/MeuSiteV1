@@ -48,13 +48,13 @@ function historia(r, ramoFixo) {
     <div class="conversa">
       <h2 class="legenda" tabindex="-1">Alguém pediu uma indicação.</h2>
       <ol class="grupo" aria-label="Conversa em um grupo">
-        <li><b>Bia</b><span data-t="pergunta">${r.pergunta}</span></li>
+        <li><b data-t="quem">Bia</b><span data-t="pergunta">${r.pergunta}</span></li>
         <li><b>Cris</b><span><strong data-t="nome">${seguro(nome)}</strong>! <span data-t="tempo">${r.tempo}</span></span></li>
         <li><b>Rô</b><span data-t="apoio">${r.apoio}</span></li>
       </ol>
       <div class="direta">
         <p class="direta-aviso">Aí chega para você:</p>
-        <p class="balao"><b>Bia</b><span>Oi! A Cris me indicou você. Tem link?</span></p>
+        <p class="balao"><b data-t="quem">Bia</b><span>Oi! A Cris me indicou você. Tem link?</span></p>
         <p class="escrevendo"><span class="escrita">Tem, mas não repara</span><i class="cursor"></i></p>
       </div>
     </div>

@@ -8,11 +8,22 @@ import { pilulas, preco } from './cenas/ramos.js'
 import { perguntas } from './cenas/perguntas.js'
 import { fim, rodape } from './cenas/fim.js'
 import { nomear, pedido } from './cenas/janelas.js'
-import { atual, ouvir } from './util/estado.js'
+import { atual, mudar, ouvir } from './util/estado.js'
+import { adivinhar, endereco, porSlug } from './dados/ramos.js'
 
 window.codemPronto = true
 const raiz = document.documentElement
 const h = animado ? historia() : null
+
+// ---------- Link de prospecção ----------
+// /?nome=Barbearia+do+Zé abre a página já contando a história daquele negócio.
+// Quando o nome não diz o ramo, use a página do ramo: /restaurantes/?nome=Cantinho+da+Vó
+const consulta = new URLSearchParams(location.search)
+const convidado = (consulta.get('nome') || '').trim().replace(/\s+/g, ' ').slice(0, 40)
+if (endereco(convidado)) {
+  const pedido = porSlug(consulta.get('ramo')) ? consulta.get('ramo') : raiz.dataset.ramo
+  mudar({ nome: convidado, ramo: pedido || adivinhar(convidado) || 'servicos' })
+}
 
 // ---------- Janelas: escrever o nome e pedir a prévia ----------
 pedido()
@@ -126,4 +137,4 @@ function puxar() {
   })
 }
 
-if (new URLSearchParams(location.search).has('teste')) window.codem = { h, ScrollTrigger, gsap, abrindo, tudoPronto }
+if (consulta.has('teste')) window.codem = { h, ScrollTrigger, gsap, abrindo, tudoPronto }

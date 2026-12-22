@@ -14,6 +14,7 @@ export function pilulas() {
     b.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && marca(b.value))
   })
   ouvir((e) => marca(e.ramo))
+  if (estado.nome) marca(estado.ramo)
   if (!animado) return
   sobe($('h2', sec))
   gsap.from(bs, { y: 120, autoAlpha: 0, duration: 1, ease: 'power4.out', stagger: 0.06, clearProps: 'transform,opacity,visibility', scrollTrigger: { trigger: $('.pilulas', sec), start: 'top 82%', once: true } })

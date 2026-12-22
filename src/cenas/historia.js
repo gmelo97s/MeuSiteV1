@@ -84,7 +84,7 @@ export function historia() {
   function preencher() {
     const { r, nome, endereco: end } = atual()
     const valores = {
-      nome, capa: r.capa, endereco: end, cartao: r.cartao, nova: r.nova, cliente: r.cliente, tempo: r.tempo, apoio: r.apoio,
+      nome, capa: r.capa, endereco: end, cartao: r.cartao, nova: r.nova, cliente: r.cliente, quem: r.quem || 'Bia', tempo: r.tempo, apoio: r.apoio,
       pergunta: estado.nome && r.perguntaAberta ? r.perguntaAberta : r.pergunta,
     }
     $$('[data-t]').forEach((el) => {
@@ -277,11 +277,13 @@ export function historia() {
   // o HTML já chega com o primeiro exemplo escrito
   medir()
   ouvir(() => {
+    const ligada = Boolean(tl)
     desmontar()
     preencher()
-    montar()
-    const { nome } = atual()
-    if (estado.nome) texto.fixar(endereco(nome), estado.ramo)
+    if (ligada) montar()
+    else medir()
+    // antes da abertura, por link, o nome já entra pronto. Depois, ele se escreve na frente da pessoa.
+    if (estado.nome) texto.fixar(endereco(estado.nome), !ligada)
   })
 
   let larg = innerWidth
@@ -355,6 +357,7 @@ function trocarOficios(caixa) {
       return lista[n]
     },
     para,
+    pronta: (o) => base.replaceChildren(imagem(o)),
     adiante() {
       imagem(lista[(n + 1) % lista.length])
     },
@@ -397,12 +400,18 @@ function escreverEndereco(el, troca) {
     comecar: rodar,
     pausar: () => (parado = true),
     seguir: () => (parado = false),
-    fixar(alvo, ramo) {
+    fixar(alvo, ja) {
       fixo = true
-      digitar(alvo, ++vivo)
       const { r } = atual()
-      troca.para({ foto: r.capa, foco: r.foco })
-      void ramo
+      const o = { foto: r.capa, foco: r.foco }
+      if (ja) {
+        vivo++
+        el.textContent = alvo
+        troca.pronta(o)
+      } else {
+        digitar(alvo, ++vivo)
+        troca.para(o)
+      }
     },
   }
 }

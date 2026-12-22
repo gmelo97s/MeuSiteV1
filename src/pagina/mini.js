@@ -25,7 +25,7 @@ export function mini(r, nome) {
       </div>
     </div>
     <div class="mini-volta">
-      <p>Oi de novo,<br>Bia.</p>
+      <p>Oi de novo,<br>${r.quem || 'Bia'}.</p>
       <div class="mini-ultimo"><img src="${foto}" alt="" width="414" height="414" loading="lazy" decoding="async"><b>${oQue}</b><span>${valor}</span></div>
       <div class="mini-horas">${quando.map((q, i) => `<span${i === 1 ? ' data-escolhido' : ''}>${q}</span>`).join('')}</div>
       <em class="mini-botao">${botao}</em>

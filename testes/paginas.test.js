@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, existsSync } from 'node:fs'
-import { ramos, adivinhar, endereco } from '../src/dados/ramos.js'
+import { ramos, adivinhar, endereco, porSlug, doOficio } from '../src/dados/ramos.js'
 import { precos, telefone } from '../src/dados/precos.js'
 import { perguntas } from '../src/dados/perguntas.js'
 
@@ -54,4 +54,22 @@ test('o nome diz o ramo e vira endereço', () => {
   for (const [n, r] of Object.entries(casos)) assert.equal(adivinhar(n), r, n)
   assert.equal(adivinhar('Aline Duarte'), undefined)
   assert.equal(endereco('Pão & Café São João'), 'paoecafesaojoao')
+})
+
+test('dentro do ramo, o nome acerta o ofício e as fotos dele existem', () => {
+  const casos = { 'Barbearia do Zé': 'barbearia', 'Padaria Santa Rita': 'padaria', 'Doces da Lu': 'confeitaria', 'Café do Porto': 'cafeteria', 'Pizzaria Nápoles': 'pizzaria', 'Flores da Rose': 'floricultura', 'Oficina São Jorge': 'oficina', 'Neide Cabelos': 'salão' }
+  for (const [n, dito] of Object.entries(casos)) {
+    const r = doOficio(porSlug(adivinhar(n)), n)
+    assert.equal(r.dito, dito, n)
+    for (const f of [r.capa, ...r.fotos]) assert.ok(existsSync(new URL('.' + f, raiz)), f)
+  }
+  assert.equal(doOficio(undefined, 'x'), undefined)
+})
+
+test('a mensagem do WhatsApp não se repete e leva o que a pessoa escolheu', async () => {
+  globalThis.document = { documentElement: { dataset: {} } }
+  const { mensagem } = await import('../src/util/estado.js')
+  assert.equal(mensagem({ nome: 'Barbearia do Zé', ramo: 'beleza', plano: 'mes' }), 'Pode mandar o link da minha prévia! Meu negócio é Barbearia do Zé. Quero por mês.')
+  assert.equal(mensagem({ nome: 'Neide', ramo: 'beleza', insta: 'neide' }), 'Pode mandar o link da minha prévia! Meu negócio é Neide, salão. Instagram: @neide.')
+  assert.equal(mensagem({ nome: '', ramo: '', plano: 'compra' }), 'Pode mandar o link da minha prévia! Quero que o site seja meu.')
 })

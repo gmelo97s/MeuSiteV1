@@ -129,6 +129,54 @@ export const larguraNoO = '(min-width: 900px) 26vw, 50vw'
 
 export const porSlug = (slug) => ramos.find((r) => r.slug === slug)
 
+// Dentro de um ramo cabem negócios bem diferentes. Quando o nome diz qual é, a história muda junto.
+const doces = {
+  tempo: 'Compro lá há 8 anos.', apoio: 'O bolo de lá é imperdível.', cartao: 'O que tem hoje, preços e encomendas',
+  capa: '/fotos/confeiteira.webp', foco: '60% 20%', fotos: ['/ramos/doces-1.webp', '/ramos/doces-2.webp', '/fotos/confeiteira-p.webp'],
+  cor: ['#fff0ea', '#3a1712', '#b8371f', '#ffffff'], titulos: ['Saindo agora', 'Preços'],
+  valores: [['Bolo do dia', 'R$ 64'], ['Caixa de doces', 'R$ 48'], ['Bolo de festa', 'a partir de R$ 140']],
+  onde: 'Encomendas até as 18h', nova: 'Vê o que tem, o preço e como encomendar.', cliente: 'Repete a última encomenda.',
+  volta: ['Bolo de festa', 'R$ 140', ['Sex, 10h', 'Sex, 16h', 'Sáb, 9h'], 'Pedir de novo', 'Bolo pedido para sexta, às 16h.'],
+}
+const oficiosPorNome = {
+  beleza: [
+    [/barbear|barber|\bbarba/, {
+      dito: 'barbearia', quem: 'Léo', perguntaAberta: 'Alguém indica uma barbearia boa?', tempo: 'Corto lá há 8 anos.', apoio: 'Também corto lá. Nunca errou.', cartao: 'Cortes, valores e horários livres',
+      capa: '/fotos/barbeiro.webp', foco: '50% 14%', fotos: ['/ramos/barbearia-1.webp', '/ramos/barbearia-2.webp', '/fotos/barbeiro-p.webp'],
+      cor: ['#15110d', '#fff3e4', '#e9a24b', '#15110d'], valores: [['Corte', 'R$ 50'], ['Barba', 'R$ 40'], ['Corte e barba', 'R$ 80']],
+      nova: 'Vê os cortes, os valores e onde fica.', cliente: 'Marca de novo com o mesmo barbeiro.',
+      volta: ['Corte e barba', 'R$ 80', ['Qui, 18h', 'Qui, 19h', 'Sáb, 10h'], 'Marcar de novo', 'Marcado para quinta, às 19h.'],
+    }],
+  ],
+  restaurantes: [
+    [/padar|panif/, { ...doces, dito: 'padaria', perguntaAberta: 'Alguém indica uma padaria boa?' }],
+    [/confeit|doce|\bbolo|brigad|\btorta|patiss|cake/, { ...doces, dito: 'confeitaria', perguntaAberta: 'Alguém indica quem faz bolo bom?' }],
+    [/\bcafe|cafeteria|coffee/, { ...doces, dito: 'cafeteria', perguntaAberta: 'Alguém indica um café gostoso?', tempo: 'Vou lá há 8 anos.' }],
+    [/pizz/, { dito: 'pizzaria', perguntaAberta: 'Alguém indica uma pizza boa?' }],
+    [/hamb|burg/, { dito: 'hamburgueria', perguntaAberta: 'Alguém indica um hambúrguer bom?' }],
+    [/lanch/, { dito: 'lanchonete' }],
+  ],
+  lojas: [
+    [/\bflor|floricult|orquid/, {
+      dito: 'floricultura', perguntaAberta: 'Alguém indica uma floricultura boa?', apoio: 'Chega sempre na hora.', cartao: 'Buquês, valores e entrega no dia',
+      capa: '/fotos/florista.webp', foco: '45% 26%', fotos: ['/ramos/flores-1.webp', '/ramos/flores-2.webp', '/fotos/florista-p.webp'],
+      cor: ['#eff4ea', '#1d2b1c', '#b02f59', '#ffffff'], titulos: ['Chegou hoje', 'Valores'],
+      valores: [['Buquê do dia', 'R$ 89'], ['Arranjo de mesa', 'R$ 120'], ['Orquídea', 'R$ 95']],
+      onde: 'Entrega no mesmo dia', nova: 'Vê o buquê, o valor e quando chega.', cliente: 'Repete o buquê da última data.',
+      volta: ['Buquê do dia', 'R$ 89', ['Hoje, 17h', 'Sex, 10h', 'Sáb, 9h'], 'Pedir de novo', 'Buquê pedido para sexta, às 10h.'],
+    }],
+  ],
+  bares: [[/buffet|\bfest|evento/, { dito: 'buffet', perguntaAberta: 'Alguém indica um lugar bom pra festa?', tempo: 'Fiz a minha festa lá.' }]],
+  servicos: [
+    [/oficin|mecan|auto|funilar/, { dito: 'oficina', perguntaAberta: 'Alguém conhece um mecânico de confiança?', tempo: 'Levo o carro lá há 8 anos.' }],
+  ],
+}
+export function doOficio(r, nome) {
+  const t = String(nome || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  const achado = r && (oficiosPorNome[r.slug] || []).find(([re]) => re.test(t))
+  return achado ? { ...r, ...achado[1] } : r
+}
+
 // Quem aparece dentro do O na abertura. Cada foto puxa o nome que está sendo escrito no campo.
 export const oficios = [
   { foto: '/fotos/cabeleireira.webp', foco: '50% 12%', nome: 'Neide Cabelos', ramo: 'beleza', alt: 'Cabeleireira arrumando o cabelo de um cliente' },
